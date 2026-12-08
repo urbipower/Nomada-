@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="es" style="background-color:#070e1d;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nómada — Rutas Virtuales de Pasos</title>
+  <style>
+    :root {
+      --bg-navy: #070e1d;
+      --bg-card: #0e1a33;
+      --bg-card-2: #15264a;
+      --text-main: #f8fafc;
+      --text-muted: rgba(241, 245, 249, 0.86);
+      --theme-accent: #fbbf24;
+      --theme-accent-2: #f59e0b;
+      --theme-btn-start: #f59e0b;
+      --theme-btn-end: #15803d;
+      --theme-pill-bg: rgba(251, 191, 36, 0.16);
+      --theme-hud-bg: rgba(7, 14, 29, 0.72);
+      --theme-hud-border: rgba(251, 191, 36, 0.36);
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --card-radius: 18px;
+      --btn-radius: 14px;
+      --card-texture: none;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    }
+
+    body.route-theme-got {
+      --bg-navy: #0c1017;
+      --bg-card: #151b26;
+      --bg-card-2: #1f2736;
+      --text-main: #f1f5f9;
+      --text-muted: rgba(203, 213, 225, 0.86);
+      --theme-accent: #7dd3fc;
+      --theme-accent-2: #eab308;
+      --theme-btn-start: #0369a1;
+      --theme-btn-end: #1e293b;
+      --theme-pill-bg: rgba(125, 211, 252, 0.15);
+      --theme-hud-bg: rgba(10, 14, 22, 0.78);
+      --theme-hud-border: rgba(125, 211, 252, 0.34);
+      --border-subtle: rgba(148, 163, 184, 0.26);
+      --card-radius: 10px;
+      --btn-radius: 8px;
+      --card-texture:
+        linear-gradient(155deg, rgba(148, 163, 184, 0.06) 0%, rgba(15, 23, 42, 0.24) 60%, rgba(234, 179, 8, 0.05) 100%);
+      --card-shadow: inset 0 1px 0 rgba(226, 232, 240, 0.10), 0 8px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    body.route-theme-tlou {
+      --bg-navy: #121613;
+      --bg-card: #1b211c;
+      --bg-card-2: #242c25;
+      --text-main: #eff2ee;
+      --text-muted: rgba(214, 222, 214, 0.84);
+      --theme-accent: #8fb395;
+      --theme-accent-2: #b58963;
+      --theme-btn-start: #4d7c0f;
+      --theme-btn-end: #78553a;
+      --theme-pill-bg: rgba(143, 179, 149, 0.16);
+      --theme-hud-bg: rgba(18, 22, 19, 0.78);
+      --theme-hud-border: rgba(148, 163, 152, 0.32);
+      --border-subtle: rgba(148, 163, 152, 0.28);
+      --card-radius: 6px;
+      --btn-radius: 6px;
+      --card-texture:
+        radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0),
+        linear-gradient(135deg, rgba(168, 120, 74, 0.07) 0%, transparent 45%, rgba(0, 0, 0, 0.24) 100%);
+      --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.36);
+    }
+
+    body.theme-parchment {
+      --bg-navy: #f5ebd6;
+      --bg-card: #fcf6e8;
+      --bg-card-2: #efe2c8;
+      --text-main: #3b2613;
+      --text-muted: #5c3f24;
+      --theme-accent: #9a3412;
+      --theme-accent-2: #b45309;
+      --theme-btn-start: #b45309;
+      --theme-btn-end: #9a3412;
+      --theme-pill-bg: rgba(154, 52, 18, 0.14);
+      --theme-hud-bg: rgba(46, 30, 16, 0.82);
+      --theme-hud-border: rgba(251, 191, 36, 0.38);
+      --border-subtle: rgba(92, 63, 36, 0.24);
+      --card-radius: 14px;
+      --btn-radius: 12px;
+      --card-texture: radial-gradient(rgba(120, 72, 24, 0.04) 1px, transparent 0);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.route-theme-tlou .app-shell {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.22) 1px, transparent 0);
+      background-size: 14px 14px, 22px 22px;
+      background-position: 0 0, 7px 9px;
+    }
+
+    body.route-theme-got .app-shell {
+      background-image:
+        linear-gradient(180deg, rgba(125, 211, 252, 0.03) 0%, rgba(15, 23, 42, 0.22) 100%);
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-navy);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 16px 16px 96px 16px;
+    }
+
+    .content-area.full-bleed {
+      padding: 0;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      background-image: var(--card-texture);
+      background-size: 100% 100%;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    body.route-theme-tlou .card::after,
+    body.route-theme-got .card::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.36);
+      pointer-events: none;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--btn-radius);
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--theme-btn-start), var(--theme-btn-end));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #1c1917;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-locked {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      box-shadow: none;
+    }
+
+    .btn-abandon-start {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      color: #ffffff;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.32);
+    }
+
+    .btn-filter-active {
+      background: #f59e0b;
+      color: #111827;
+      border: 1px solid #fbbf24;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .text-link-danger {
+      background: transparent;
+      border: none;
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--btn-radius);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--theme-pill-bg);
+      color: var(--theme-accent);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sector-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: var(--btn-radius);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-card-2);
+      color: var(--theme-accent);
+      border: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .mirror-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .mirror-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4ade80 0%, rgba(74, 222, 128, 0.30) 100%);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+      transition: width 0.3s ease;
+    }
+
+    .xp-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .xp-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-2));
+      transition: width 0.3s ease;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-2));
+      transition: width 0.3s ease;
+    }
+
+    .widget-clickable {
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .widget-clickable:active {
+      transform: scale(0.985);
+    }
+
+    .motivate-btn {
+      padding: 7px 11px;
+      border-radius: var(--btn-radius);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2);
+      color: var(--theme-accent);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .motivate-btn:active {
+      transform: scale(0.95);
+    }
+
+    .motivate-btn.sent {
+      background: var(--theme-pill-bg);
+      border-color: var(--theme-accent);
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      padding: 12px 14px;
+      border-radius: var(--card-radius);
+      background: var(--bg-card-2);
+      border: 1px solid var(--theme-accent);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pov-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .sky-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glass-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 16;
+      padding: 10px 12px;
+      border-radius: var(--card-radius);
+      background: var(--theme-hud-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--theme-hud-border);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-glass-btn {
+      padding: 8px 11px;
+      border-radius: var(--btn-radius);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--theme-hud-border);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .back-glass-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hud-icon-btn {
+      padding: 0 9px;
+      height: 36px;
+      border-radius: var(--btn-radius);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--theme-hud-border);
+      color: var(--theme-accent);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hud-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pov-bottom-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      z-index: 16;
+      padding: 10px 12px;
+      border-radius: var(--card-radius);
+      background: var(--theme-hud-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--theme-hud-border);
+      color: #f8fafc;
+    }
+
+    .pov-quick-btn {
+      padding: 8px 8px;
+      border-radius: var(--btn-radius);
+      border: 1px solid var(--theme-hud-border);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pov-quick-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes capeWave {
+      0%, 100% { transform: skewX(0deg) scaleY(1); }
+      50% { transform: skewX(-4deg) scaleY(1.03); }
+    }
+
+    @keyframes walkerBob {
+      0%, 100% { transform: translate(-50%, 0px); }
+      50% { transform: translate(-50%, -3px); }
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+      100% { transform: translateY(-18px) scale(1.35); opacity: 0; }
+    }
+
+    @keyframes tlouRedPulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.30; transform: scale(1.18); }
+    }
+
+    @keyframes leafDrift {
+      0% { transform: translate(0px, -10px) rotate(0deg); opacity: 0.25; }
+      50% { transform: translate(12px, 28px) rotate(120deg); opacity: 0.85; }
+      100% { transform: translate(-6px, 74px) rotate(240deg); opacity: 0.15; }
+    }
+
+    @keyframes ashFall {
+      0% { transform: translate(0px, -16px) scale(0.8); opacity: 0.25; }
+      50% { transform: translate(-10px, 46px) scale(1.1); opacity: 0.92; }
+      100% { transform: translate(8px, 118px) scale(0.7); opacity: 0.15; }
+    }
+
+    @keyframes snowFall {
+      0% { transform: translate(0px, -14px) scale(0.85); opacity: 0.35; }
+      50% { transform: translate(-12px, 52px) scale(1.08); opacity: 0.95; }
+      100% { transform: translate(10px, 128px) scale(0.75); opacity: 0.2; }
+    }
+
+    @keyframes rainFall {
+      0% { transform: translate(2px, -14px); opacity: 0.2; }
+      50% { transform: translate(-4px, 45px); opacity: 0.75; }
+      100% { transform: translate(-10px, 110px); opacity: 0.1; }
+    }
+
+    @keyframes auroraShift {
+      0%, 100% { transform: translateX(-8px) scaleY(1); opacity: 0.55; }
+      50% { transform: translateX(10px) scaleY(1.16); opacity: 0.82; }
+    }
+
+    @keyframes dragonCircle {
+      0% { transform: translate(-34px, 4px) scale(0.95) rotate(-5deg); }
+      25% { transform: translate(0px, -12px) scale(1.04) rotate(0deg); }
+      50% { transform: translate(36px, 3px) scale(0.92) rotate(6deg); }
+      75% { transform: translate(2px, 13px) scale(0.84) rotate(2deg); }
+      100% { transform: translate(-34px, 4px) scale(0.95) rotate(-5deg); }
+    }
+
+    @keyframes dragonWings {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.55); }
+    }
+
+    .walker-pov {
+      position: absolute;
+      left: 50%;
+      bottom: 94px;
+      z-index: 10;
+      pointer-events: none;
+      animation: walkerBob 2.2s ease-in-out infinite;
+    }
+
+    .cape-anim {
+      transform-origin: 76px 32px;
+      animation: capeWave 2.4s ease-in-out infinite;
+    }
+
+    .smoke-puff {
+      animation: smokeRise 3.2s ease-out infinite;
+    }
+
+    .tlou-red-beacon {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tlouRedPulse 1.9s ease-in-out infinite;
+    }
+
+    .aurora-band {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: auroraShift 6.5s ease-in-out infinite;
+    }
+
+    .dragon-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dragonCircle 7.5s ease-in-out infinite;
+    }
+
+    .dragon-wings {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dragonWings 0.65s ease-in-out infinite;
+    }
+
+    .particle-leaf {
+      position: absolute;
+      border-radius: 60% 0 60% 0;
+      pointer-events: none;
+      z-index: 9;
+      animation: leafDrift 4.4s ease-in-out infinite;
+    }
+
+    .particle-ash {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9;
+      animation: ashFall 3.8s linear infinite;
+    }
+
+    .particle-snow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9;
+      background: #f8fafc;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.75);
+      animation: snowFall 3.4s linear infinite;
+    }
+
+    .particle-rain {
+      position: absolute;
+      width: 1.5px;
+      height: 11px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9;
+      background: rgba(186, 230, 253, 0.52);
+      animation: rainFall 0.95s linear infinite;
+    }
+
+    .landmark-hit {
+      position: absolute;
+      z-index: 12;
+      transform: translate(-50%, -100%);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .wood-sign {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 3px 8px;
+      border-radius: var(--btn-radius);
+      background: var(--theme-hud-bg);
+      border: 1px solid var(--theme-hud-border);
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 68px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 25;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--theme-accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--btn-radius);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .route-card-active {
+      opacity: 1;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 10px 26px rgba(245, 158, 11, 0.24);
+    }
+
+    .route-card-locked {
+      opacity: 0.78;
+      filter: saturate(0.84);
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+
+  <div id="modal" class="modal-backdrop" data-action="close-modal">
+    <div id="modal-content" class="modal-box"></div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'nomada_state_v22';
+      var memoryFallback = null;
+      var toastTimer = null;
+
+      var DEFAULT_STATE = {
+        startedApp: true,
+        userName: 'Caminante',
+        activeTab: 'viaje',
+        exploreFilter: 'Todas',
+        stepsToday: 4820,
+        dailyGoal: 8000,
+        streakDays: 7,
+        strideCm: 76,
+        healthConnected: false,
+        healthSourceLabel: 'Sin vincular',
+        lastSyncTime: '',
+        gpsEnabled: false,
+        ambientAudio: false,
+        parchmentMode: false,
+        coins: 245,
+        xp: 380,
+        motivatedPeers: {},
+        toastMessage: '',
+        devTapCount: 0,
+        devUnlocked: false,
+        simTimeOverride: 'auto',
+        activeRouteId: 'got',
+        routesProgress: {
+          got: { km: 22.5, started: true },
+          hobbit: { km: 14.2, started: true },
+          tlou: { km: 9.8, started: true }
+        }
+      };
+
+      var ROUTES = [
+        {
+          id: 'got',
+          shortName: 'El Camino Real hacia el Muro',
+          title: 'Game of Thrones — El Camino Real hacia el Muro',
+          theme: 'Fantasía',
+          badgeLabel: 'Fantasía Medieval',
+          subtitle: 'De Desembarco del Rey a Castle Black • 4 tramos de 50 km',
+          totalKm: 200,
+          avatar: '🐺',
+          currencyLabel: 'Dragones de Oro',
+          stepIcon: '🥾',
+          guildTitle: 'Guardia y Compañeros del Norte',
+          peers: [
+            { id: 'jon', name: 'Jon Snow', km: 28.4, avatar: '🐺' },
+            { id: 'arya', name: 'Arya', km: 24.1, avatar: '🗡️' },
+            { id: 'samwell', name: 'Samwell Tarly', km: 19.6, avatar: '📜' }
+          ],
+          summary: 'Marcha 200 km desde el calor de Desembarco del Rey, cruzando las Tierras de los Ríos y el Bosque de los Lobos hasta el Muro helado de Castle Black.',
+          bannerBg: 'linear-gradient(135deg, #1e293b 0%, #0369a1 52%, #b45309 100%)',
+          checkpoints: [
+            { km: 0, name: 'Puertas de Desembarco del Rey', icon: 'inn', story: 'Partes bajo el sol abrasador del sur dejando atrás las murallas y la silueta de la Fortaleza Roja.' },
+            { km: 20, name: 'Posada de la Encrucijada', icon: 'inn', story: 'Un alto en el camino real para recuperar fuerzas y reunir monedas de Poniente (+25 Dragones de Oro y +30 XP).' },
+            { km: 45, name: 'Umbral de las Tierras de los Ríos', icon: 'web', story: 'El calor da paso a nubes densas y al rumor de la lluvia que anuncia el cambio de región.' },
+            { km: 60, name: 'Ruinas de Harrenhal', icon: 'lake', story: 'Murallas carbonizadas y torres gigantes se alzan entre la lluvia constante y las leyendas de sus antiguos señores.' },
+            { km: 85, name: 'Los Gemelos (Puente de los Frey)', icon: 'debris', story: 'Las torres gemelas vigilan el cruce del río. Decides avanzar con paso firme y astucia en el cruce.' },
+            { km: 100, name: 'Transición por el Cuello', icon: 'web', story: 'Dejas atrás los pantanos del Cuello mientras el terreno se eleva y el aire se vuelve más frío.' },
+            { km: 115, name: 'Ruinas de Foso Cailin', icon: 'debris', story: 'Antiguas torres de piedra de los Primeros Hombres emergen entre abetos oscuros y escarcha.' },
+            { km: 130, name: 'Arciano del Bosque de los Lobos', icon: 'web', story: 'Un árbol de corteza blanca con un rostro rojo tallado te concede una visión ancestral (+45 XP).' },
+            { km: 150, name: 'Invernalia', icon: 'inn', story: 'Avanzas junto a las murallas de la Casa Stark, un refugio seguro antes de internarte en las tierras heladas.' },
+            { km: 175, name: 'Campamento de Salvajes', icon: 'debris', story: 'Hogueras lejanas en la nieve obligan a mantener el sigilo y acelerar el paso entre la ventisca.' },
+            { km: 190, name: 'Tormenta de Nieve en El Regalo', icon: 'lake', story: 'La ventisca arrecia sobre la tundra blanca mientras la muralla de hielo se alza ante tus ojos.' },
+            { km: 200, name: 'El Muro • Castle Black', icon: 'cave', story: 'Ante ti se levanta la muralla de hielo de 200 metros de altura. La puerta se abre para recibirte en Castle Black.' }
+          ]
+        },
+        {
+          id: 'hobbit',
+          shortName: 'La Montaña Solitaria',
+          title: 'El Hobbit — Ida y Vuelta a la Montaña Solitaria',
+          theme: 'Fantasía',
+          badgeLabel: 'Fantasía',
+          subtitle: 'La Comarca, Pinos Altos y Smaug',
+          totalKm: 90,
+          avatar: '🌿',
+          currencyLabel: 'Monedas Élficas',
+          stepIcon: '👣',
+          guildTitle: 'Compañía del Sendero',
+          peers: [
+            { id: 'sam', name: 'Samsagaz', km: 16.4, avatar: '🌿' },
+            { id: 'gandalf', name: 'Mithrandir', km: 21.8, avatar: '🧙' }
+          ],
+          summary: 'Cruza las colinas verdes de La Comarca, adéntrate entre pinos altos y tierras pedregosas y enfrenta la sombra del dragón frente a La Montaña Solitaria.',
+          bannerBg: 'linear-gradient(135deg, #15803d 0%, #3f6212 52%, #d97706 100%)',
+          checkpoints: [
+            { km: 15, name: 'Posada del Pony', icon: 'inn', story: 'El aroma a pan recién horneado y fogata cálida recibe a los viajeros antes de dejar las colinas de La Comarca.' },
+            { km: 35, name: 'Sendero de Pinos Altos', icon: 'web', story: 'Los árboles redondeados dan paso a pinos altos y secos mientras la sombra de la montaña crece en el horizonte.' },
+            { km: 72, name: 'Ladera Pedregosa', icon: 'lake', story: 'Rocas grises y cantos rodados cubren el sendero bajo la imponente pared nevada de la montaña.' },
+            { km: 85, name: 'La Guarida del Dragón', icon: 'cave', story: 'Smaug sobrevuela en círculos la cumbre mientras el cielo se tiñe de fuego y cae ceniza sobre el camino.' }
+          ]
+        },
+        {
+          id: 'tlou',
+          shortName: 'Zona de Cuarentena',
+          title: 'The Last of Us — Zona de Cuarentena',
+          theme: 'Supervivencia',
+          badgeLabel: 'Supervivencia',
+          subtitle: 'Autopista en Ruinas y Refugio',
+          totalKm: 150,
+          avatar: '🔦',
+          currencyLabel: 'Suministros',
+          stepIcon: '👣',
+          guildTitle: 'Escuadrón de Supervivientes',
+          peers: [
+            { id: 'joel', name: 'Joel', km: 15.6, avatar: '🔦' },
+            { id: 'ellie', name: 'Ellie', km: 19.2, avatar: '🎒' }
+          ],
+          summary: 'Camina por asfalto agrietado cubierto de maleza seca bajo un cielo nublado y melancólico entre rascacielos derrumbados y grúas oxidadas.',
+          bannerBg: 'linear-gradient(135deg, #2d372f 0%, #4d7c0f 52%, #78553a 100%)',
+          checkpoints: [
+            { km: 15, name: 'QZ • Autopista de Cuarentena', icon: 'qz_sign', story: 'Una placa metálica oxidada clavada en el borde de la autopista marca el perímetro de cuarentena junto a un autobús escolar hundido.' },
+            { km: 40, name: 'Barricada y Escombros', icon: 'debris', story: 'Una barricada oxidada con señal de peligro, poste caído y árbol seco sin hojas bloquean el antiguo cruce.' },
+            { km: 95, name: 'Distrito de Grúas', icon: 'lake', story: 'Grúas oxidadas y edificios derruidos emergen tras la niebla espesa en la base de la ciudad.' },
+            { km: 150, name: 'Refugio del Horizonte', icon: 'cave', story: 'El haz difuminado de la linterna ilumina las grietas del asfalto frente al último refugio.' }
+          ]
+        }
+      ];
+
+      function cloneObj(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        var base = cloneObj(DEFAULT_STATE);
+        try {
+          var raw = null;
+          if (window.localStorage) {
+            raw = window.localStorage.getItem(STORAGE_KEY);
+          }
+          if (!raw) raw = memoryFallback;
+          if (!raw) return base;
+          var parsed = JSON.parse(raw);
+          for (var key in parsed) {
+            if (Object.prototype.hasOwnProperty.call(parsed, key) && key !== 'routesProgress' && key !== 'toastMessage') {
+              base[key] = parsed[key];
+            }
+          }
+          if (parsed.routesProgress) {
+            for (var rKey in parsed.routesProgress) {
+              if (Object.prototype.hasOwnProperty.call(parsed.routesProgress, rKey) && Object.prototype.hasOwnProperty.call(base.routesProgress, rKey)) {
+                base.routesProgress[rKey] = parsed.routesProgress[rKey];
+              }
+            }
+          }
+          if (base.activeRouteId !== null && !getRouteById(base.activeRouteId)) {
+            base.activeRouteId = 'got';
+          }
+          if (base.activeTab === 'inicio' || base.activeTab === 'perfil' || base.activeTab === 'miruta') {
+            base.activeTab = 'viaje';
+          }
+          return base;
+        } catch (e) {
+          return base;
+        }
+      }
+
+      var state = loadState();
+
+      function saveState() {
+        try {
+          var copy = cloneObj(state);
+          copy.toastMessage = '';
+          var serialized = JSON.stringify(copy);
+          memoryFallback = serialized;
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, serialized);
+          }
+        } catch (e) {}
+      }
+
+      function triggerToast(msg) {
+        state.toastMessage = msg;
+        if (toastTimer) clearTimeout(toastTimer);
+        render();
+        toastTimer = setTimeout(function () {
+          state.toastMessage = '';
+          render();
+        }, 3200);
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatClockNow() {
+        var now = new Date();
+        var hh = String(now.getHours());
+        var mm = String(now.getMinutes());
+        if (hh.length < 2) hh = '0' + hh;
+        if (mm.length < 2) mm = '0' + mm;
+        return hh + ':' + mm;
+      }
+
+      function getRouteById(routeId) {
+        if (!routeId) return null;
+        for (var i = 0; i < ROUTES.length; i++) {
+          if (ROUTES[i].id === routeId) return ROUTES[i];
+        }
+        return null;
+      }
+
+      function getActiveRoute() {
+        return getRouteById(state.activeRouteId);
+      }
+
+      function getLevelInfo() {
+        var level = Math.floor(state.xp / 200) + 1;
+        var xpInLevel = state.xp % 200;
+        var xpPct = Math.min(100, Math.round((xpInLevel / 200) * 100));
+        return { level: level, xpInLevel: xpInLevel, xpPct: xpPct };
+      }
+
+      function getTimeOfDayInfo() {
+        var hour = new Date().getHours();
+        if (state.simTimeOverride === 'dawn') hour = 6;
+        else if (state.simTimeOverride === 'day') hour = 13;
+        else if (state.simTimeOverride === 'sunset') hour = 18;
+        else if (state.simTimeOverride === 'night') hour = 23;
+        else if (state.simTimeOverride === 'deepnight') hour = 3;
+
+        var isDeepNight = hour >= 1 && hour < 5;
+        var isNight = isDeepNight || hour >= 21 || hour < 5;
+
+        if (isDeepNight) {
+          return { label: 'Madrugada Gélida (3:00)', sunX: 318, sunY: 74, isNight: true, isDeepNight: true, shadowLen: 64 };
+        }
+        if (hour >= 5 && hour < 8) {
+          return { label: 'Amanecer', sunX: 324, sunY: 182, isNight: false, isDeepNight: false, shadowLen: 66 };
+        }
+        if (hour >= 8 && hour < 17) {
+          return { label: 'Día', sunX: 318, sunY: 94, isNight: false, isDeepNight: false, shadowLen: 58 };
+        }
+        if (hour >= 17 && hour < 21) {
+          return { label: 'Atardecer', sunX: 326, sunY: 190, isNight: false, isDeepNight: false, shadowLen: 70 };
+        }
+        return { label: 'Noche & Aurora', sunX: 318, sunY: 84, isNight: true, isDeepNight: false, shadowLen: 60 };
+      }
+
+      function getGotStageConfig(km, timeInfo) {
+        var cKm = Math.max(0, Math.min(200, Number(km) || 0));
+        var nightOverride = timeInfo && timeInfo.isNight;
+        var auroraActive = !!(timeInfo && (timeInfo.isDeepNight || nightOverride));
+
+        if (cKm < 50) {
+          var nearRiverlands = cKm >= 45;
+          var skyGrad = nightOverride
+            ? 'linear-gradient(180deg, #070d1f 0%, #172554 55%, #334155 100%)'
+            : (nearRiverlands
+                ? 'linear-gradient(180deg, #64748b 0%, #eab308 42%, #fde047 78%, #fef08a 100%)'
+                : 'linear-gradient(180deg, #0284c7 0%, #38bdf8 34%, #fde047 74%, #fef08a 100%)');
+          return {
+            id: 'got',
+            stageNum: 1,
+            bodyClass: 'route-theme-got',
+            zoneLabel: nearRiverlands ? 'Tramo 1 • Umbral de los Ríos' : 'Tramo 1 • Tierras de la Corona',
+            skyGradient: skyGrad,
+            horizonY: 230,
+            groundTop: nearRiverlands ? '#657a34' : '#ca8a04',
+            groundBottom: nearRiverlands ? '#2c3818' : '#78350f',
+            roadNear: nearRiverlands ? '#7c5832' : '#d97706',
+            roadFar: nearRiverlands ? '#4b3822' : '#92400e',
+            roadEdge: nearRiverlands ? '#4d6124' : '#eab308',
+            fogColor: nearRiverlands ? '#cbd5e1' : '#fef9c3',
+            fogOpacity: nearRiverlands ? 0.36 : 0.24,
+            particleColor: '#fde047',
+            particleType: 'leaf',
+            furThickness: 0,
+            snowOnShoulders: false,
+            auroraActive: auroraActive
+          };
+        }
+
+        if (cKm < 100) {
+          return {
+            id: 'got',
+            stageNum: 2,
+            bodyClass: 'route-theme-got',
+            zoneLabel: cKm >= 85 ? 'Tramo 2 • Los Gemelos y Ríos' : 'Tramo 2 • Tierras de los Ríos',
+            skyGradient: nightOverride
+              ? 'linear-gradient(180deg, #060b16 0%, #1e293b 52%, #334155 100%)'
+              : 'linear-gradient(180deg, #334155 0%, #475569 48%, #64748b 82%, #94a3b8 100%)',
+            horizonY: 228,
+            groundTop: '#3b4532',
+            groundBottom: '#1c1917',
+            roadNear: '#453222',
+            roadFar: '#291d14',
+            roadEdge: '#363b29',
+            fogColor: '#cbd5e1',
+            fogOpacity: 0.44,
+            particleColor: '#bae6fd',
+            particleType: 'rain',
+            furThickness: 1,
+            snowOnShoulders: false,
+            auroraActive: auroraActive
+          };
+        }
+
+        if (cKm < 150) {
+          return {
+            id: 'got',
+            stageNum: 3,
+            bodyClass: 'route-theme-got',
+            zoneLabel: cKm >= 130 ? 'Tramo 3 • Arciano del Norte' : 'Tramo 3 • Bosque de los Lobos',
+            skyGradient: nightOverride
+              ? 'linear-gradient(180deg, #040917 0%, #0f172a 45%, #1e293b 80%, #38bdf8 100%)'
+              : 'linear-gradient(180deg, #334155 0%, #475569 48%, #64748b 80%, #94a3b8 100%)',
+            horizonY: 224,
+            groundTop: '#334155',
+            groundBottom: '#0f172a',
+            roadNear: '#475569',
+            roadFar: '#1e293b',
+            roadEdge: '#64748b',
+            fogColor: '#e2e8f0',
+            fogOpacity: 0.42,
+            particleColor: '#f8fafc',
+            particleType: 'snow',
+            furThickness: 2,
+            snowOnShoulders: true,
+            auroraActive: auroraActive
+          };
+        }
+
+        var wallGrowth = Math.max(0.2, Math.min(1.0, (cKm - 150) / 50));
+        return {
+          id: 'got',
+          stageNum: 4,
+          bodyClass: 'route-theme-got',
+          zoneLabel: cKm >= 195 ? 'Tramo 4 • Castle Black y El Muro' : 'Tramo 4 • El Regalo y El Muro',
+          skyGradient: nightOverride
+            ? 'linear-gradient(180deg, #030712 0%, #0b1936 42%, #16325b 76%, #38bdf8 100%)'
+            : 'linear-gradient(180deg, #475569 0%, #64748b 44%, #94a3b8 76%, #cbd5e1 100%)',
+          horizonY: 220,
+          groundTop: '#e2e8f0',
+          groundBottom: '#94a3b8',
+          roadNear: '#f1f5f9',
+          roadFar: '#cbd5e1',
+          roadEdge: '#94a3b8',
+          fogColor: '#e0f2fe',
+          fogOpacity: 0.38,
+          particleColor: '#ffffff',
+          particleType: 'snow',
+          furThickness: 3,
+          snowOnShoulders: true,
+          wallGrowth: wallGrowth,
+          blizzardHeavy: cKm >= 190,
+          auroraActive: auroraActive
+        };
+      }
+
+      function getMountainZoomMetrics(km) {
+        var clamped = Math.max(0, Math.min(90, Number(km) || 0));
+        var scale = 0.22;
+        var opacity = 0.36;
+        var dropY = 8;
+
+        if (clamped <= 20) {
+          var t1 = clamped / 20;
+          scale = 0.22 + t1 * 0.14;
+          opacity = 0.34 + t1 * 0.24;
+          dropY = 8 - t1 * 2;
+        } else if (clamped <= 50) {
+          var t2 = (clamped - 20) / 30;
+          scale = 0.36 + t2 * 0.34;
+          opacity = 0.58 + t2 * 0.30;
+          dropY = 6 - t2 * 3;
+        } else if (clamped <= 80) {
+          var t3 = (clamped - 50) / 30;
+          scale = 0.70 + t3 * 0.40;
+          opacity = 0.88 + t3 * 0.10;
+          dropY = 3;
+        } else {
+          var t4 = (clamped - 80) / 10;
+          scale = 1.10 + t4 * 0.42;
+          opacity = 1;
+          dropY = 3 + t4 * 5;
+        }
+
+        return {
+          scale: Number(scale.toFixed(3)),
+          opacity: Number(opacity.toFixed(2)),
+          dropY: Number(dropY.toFixed(1)),
+          dragonVisible: clamped >= 80,
+          dragonFireActive: clamped >= 85
+        };
+      }
+
+      function getHobbitBiomeConfig(km) {
+        var cKm = Math.max(0, Math.min(90, Number(km) || 0));
+        var mZoom = getMountainZoomMetrics(cKm);
+
+        if (cKm <= 20) {
+          return {
+            id: 'hobbit',
+            stage: 'shire',
+            bodyClass: 'route-theme-hobbit',
+            zoneLabel: 'La Comarca',
+            skyGradient: 'linear-gradient(180deg, #1d4ed8 0%, #38bdf8 38%, #fda4af 74%, #fdba74 100%)',
+            horizonY: 238,
+            groundTop: '#65a30d',
+            groundBottom: '#1a2e05',
+            mountainBack: '#6d5cae',
+            mountainFront: '#4c3d8f',
+            roadNear: '#c28540',
+            roadFar: '#6b4220',
+            roadEdge: '#4d7c0f',
+            treeDark: '#14532d',
+            treeMid: '#16a34a',
+            treeLight: '#84cc16',
+            treeGold: '#eab308',
+            fogColor: '#f0f9ff',
+            fogOpacity: 0.48,
+            particleColor: '#eab308',
+            particleType: 'leaf',
+            isAsh: false,
+            isRockyGround: false,
+            usePines: false,
+            mountainZoom: mZoom
+          };
+        }
+
+        if (cKm <= 69) {
+          var forestBlend = (cKm - 20) / 49;
+          return {
+            id: 'hobbit',
+            stage: 'wildwoods',
+            bodyClass: 'route-theme-hobbit',
+            zoneLabel: cKm < 50 ? 'Tierras Ásperas y Pinos' : 'Lindes del Bosque Oscuro',
+            skyGradient: forestBlend < 0.55
+              ? 'linear-gradient(180deg, #1e3a8a 0%, #0284c7 42%, #93c5fd 78%, #cbd5e1 100%)'
+              : 'linear-gradient(180deg, #0f172a 0%, #1e293b 48%, #334155 82%, #475569 100%)',
+            horizonY: 234,
+            groundTop: '#2f4f24',
+            groundBottom: '#0f1f0c',
+            mountainBack: '#5b5685',
+            mountainFront: '#37325c',
+            roadNear: '#9a6838',
+            roadFar: '#4b3321',
+            roadEdge: '#1e3a1a',
+            treeDark: '#0b2416',
+            treeMid: '#163824',
+            treeLight: '#284b32',
+            treeGold: '#57534e',
+            fogColor: '#e0f2fe',
+            fogOpacity: 0.44,
+            particleColor: '#a3e635',
+            particleType: 'leaf',
+            isAsh: false,
+            isRockyGround: false,
+            usePines: true,
+            mountainZoom: mZoom
+          };
+        }
+
+        var dragonRedSky = cKm >= 85;
+        return {
+          id: 'hobbit',
+          stage: 'mountain',
+          bodyClass: 'route-theme-hobbit',
+          zoneLabel: dragonRedSky ? 'Fuego de Smaug • Cumbre' : 'Ladera de La Montaña Solitaria',
+          skyGradient: dragonRedSky
+            ? 'linear-gradient(180deg, #180608 0%, #450a0a 38%, #991b1b 72%, #ea580c 100%)'
+            : 'linear-gradient(180deg, #1e293b 0%, #334155 44%, #64748b 78%, #94a3b8 100%)',
+          horizonY: 226,
+          groundTop: '#334155',
+          groundBottom: '#0f172a',
+          mountainBack: '#475569',
+          mountainFront: '#1e293b',
+          roadNear: '#78716c',
+          roadFar: '#334155',
+          roadEdge: '#475569',
+          treeDark: '#1c1917',
+          treeMid: '#292524',
+          treeLight: '#44403c',
+          treeGold: '#78716c',
+          fogColor: dragonRedSky ? '#fecaca' : '#e2e8f0',
+          fogOpacity: 0.40,
+          particleColor: dragonRedSky ? '#fb923c' : '#e2e8f0',
+          particleType: dragonRedSky ? 'ash' : 'leaf',
+          isAsh: dragonRedSky,
+          isRockyGround: true,
+          usePines: true,
+          mountainZoom: mZoom
+        };
+      }
+
+      function getThemeConfig(routeId, km, timeInfo) {
+        if (routeId === 'got') {
+          return getGotStageConfig(km, timeInfo);
+        }
+        if (routeId === 'tlou') {
+          return {
+            id: 'tlou',
+            bodyClass: 'route-theme-tlou',
+            zoneLabel: km < 35 ? 'Zona de Cuarentena' : (km < 95 ? 'Barricada y Escombros' : 'Rascacielos Caídos'),
+            skyGradient: 'linear-gradient(180deg, #434a50 0%, #5c6358 46%, #7d8259 78%, #a6a868 100%)',
+            horizonY: 228,
+            groundTop: '#363d31',
+            groundBottom: '#141814',
+            roadNear: '#2d3135',
+            roadFar: '#191d20',
+            roadEdge: '#3d4029',
+            fogColor: '#cbd2c4',
+            fogOpacity: 0.48,
+            particleColor: '#736338',
+            particleType: 'leaf',
+            isAsh: false
+          };
+        }
+        return getHobbitBiomeConfig(km);
+      }
+
+      function addDistance(kmDelta, stepDelta) {
+        var dKm = Number(kmDelta);
+        if (isNaN(dKm) || dKm <= 0) return;
+        var stepsAdded = typeof stepDelta === 'number'
+          ? stepDelta
+          : Math.round((dKm * 1000) / (state.strideCm / 100));
+
+        state.stepsToday += stepsAdded;
+        state.xp += Math.max(10, Math.round(dKm * 15));
+        state.coins += Math.max(5, Math.round(dKm * 8));
+
+        var route = getActiveRoute();
+        if (route) {
+          var prog = state.routesProgress[route.id] || { km: 0, started: true };
+          prog.started = true;
+          prog.km = Math.min(route.totalKm, Number((prog.km + dKm).toFixed(2)));
+          state.routesProgress[route.id] = prog;
+        }
+
+        saveState();
+        render();
+      }
+
+      function addStepsDirect(stepCount, sourceLabel) {
+        var steps = Math.max(1, Math.round(Number(stepCount) || 0));
+        var dKm = Number(((steps * (state.strideCm / 100)) / 1000).toFixed(2));
+        if (dKm < 0.01) dKm = 0.01;
+        state.lastSyncTime = formatClockNow();
+        if (sourceLabel) state.healthSourceLabel = sourceLabel;
+        addDistance(dKm, steps);
+        var activeR = getActiveRoute();
+        if (activeR) {
+          triggerToast('+' + steps.toLocaleString() + ' pasos (+' + dKm + ' km en ' + activeR.shortName + ')');
+        } else {
+          triggerToast('+' + steps.toLocaleString() + ' pasos registrados. Elige una ruta en Explorar.');
+        }
+      }
+
+      function setRouteKmDirect(targetKm) {
+        var route = getActiveRoute();
+        if (!route) return;
+        var clamped = Math.max(0, Math.min(route.totalKm, Number(targetKm) || 0));
+        var prog = state.routesProgress[route.id] || { km: 0, started: true };
+        prog.started = true;
+        prog.km = clamped;
+        state.routesProgress[route.id] = prog;
+        saveState();
+        render();
+      }
+
+      function showModal(html) {
+        var backdrop = document.getElementById('modal');
+        var box = document.getElementById('modal-content');
+        if (!backdrop || !box) return;
+        box.innerHTML = html;
+        backdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        var backdrop = document.getElementById('modal');
+        if (backdrop) backdrop.classList.remove('open');
+      }
+
+      function buildLeftShadow(len, width, tint) {
+        var reach = len || 60;
+        var spread = width || 6.5;
+        var xTip = (-reach * 1.54).toFixed(1);
+        var yTip = (reach * 0.56).toFixed(1);
+        var fillCol = tint || 'rgba(18, 38, 16, 0.34)';
+        return [
+          '<path d="M 0,', (-spread * 0.35).toFixed(1),
+          ' Q ', (xTip * 0.55).toFixed(1), ',', (yTip * 0.28 - spread * 0.24).toFixed(1),
+          ' ', xTip, ',', yTip,
+          ' Q ', (xTip * 0.48).toFixed(1), ',', (yTip * 0.74 + spread * 0.54).toFixed(1),
+          ' 2,', (spread * 0.45).toFixed(1),
+          ' Z" fill="', fillCol, '" filter="url(#softShadowBlur)"></path>'
+        ].join('');
+      }
+
+      function buildCloudTreeAsset(biome, variant, hMult, farBlend) {
+        var m = hMult || 1;
+        var trunkTop = (-22 * m).toFixed(1);
+        var baseFill = farBlend ? '#3b6e6c' : (variant % 2 === 0 ? biome.treeMid : biome.treeDark);
+        var sideFill = farBlend ? '#4b807a' : (variant % 3 === 0 ? biome.treeGold : biome.treeLight);
+        var topFill = farBlend ? '#5b9088' : (variant % 4 === 1 ? biome.treeGold : (variant % 2 === 0 ? biome.treeLight : biome.treeMid));
+        var trunkFill = farBlend ? '#475569' : '#5c3618';
+        var crownY = -28 * m;
+        return [
+          '<path d="M -4,0 C -3.5,-8 -4.2,-15 -2.8,', trunkTop, ' L 2.8,', trunkTop, ' C 4.2,-15 3.5,-8 4,0 Z" fill="', trunkFill, '"></path>',
+          '<circle cx="-11" cy="', (crownY + 5).toFixed(1), '" r="', (12.5 * m).toFixed(1), '" fill="', baseFill, '"></circle>',
+          '<circle cx="11" cy="', (crownY + 5).toFixed(1), '" r="', (12.5 * m).toFixed(1), '" fill="', sideFill, '"></circle>',
+          '<circle cx="0" cy="', (crownY + 3).toFixed(1), '" r="', (15 * m).toFixed(1), '" fill="', baseFill, '"></circle>',
+          '<circle cx="-7" cy="', (crownY - 6 * m).toFixed(1), '" r="', (11.5 * m).toFixed(1), '" fill="', sideFill, '"></circle>',
+          '<circle cx="7" cy="', (crownY - 6 * m).toFixed(1), '" r="', (11.5 * m).toFixed(1), '" fill="', topFill, '"></circle>',
+          '<circle cx="0" cy="', (crownY - 12 * m).toFixed(1), '" r="', (10.5 * m).toFixed(1), '" fill="', topFill, '"></circle>'
+        ].join('');
+      }
+
+      function buildTallPineAsset(biome, variant, hMult, farBlend, snowyBoughs) {
+        var m = (hMult || 1) * 1.18;
+        var isDry = !snowyBoughs && (biome.isRockyGround || variant % 3 === 0);
+        var trunkCol = farBlend ? '#475569' : (isDry ? '#3f3f46' : '#3b2414');
+        var boughDark = farBlend ? '#334155' : (isDry ? '#27272a' : (biome.treeDark || '#0f291e'));
+        var boughMid = farBlend ? '#475569' : (isDry ? '#3f3f46' : (biome.treeMid || '#173f2e'));
+        var boughTip = farBlend ? '#64748b' : (isDry ? '#52525b' : (biome.treeLight || '#245941'));
+
+        if (isDry && variant % 2 === 1) {
+          return [
+            '<path d="M -3.5,0 L -1.8,-44 L 1.8,-44 L 3.5,0 Z" fill="#27272a"></path>',
+            '<path d="M -1.5,-24 L -15,-34 M 1.5,-30 L 14,-41 M -1,-38 L -10,-48 M 1,-18 L 11,-24" stroke="#3f3f46" stroke-width="2.2" stroke-linecap="round"></path>'
+          ].join('');
+        }
+
+        var snowCaps = snowyBoughs
+          ? [
+              '<path d="M -13,', (-16 * m).toFixed(1), ' Q 0,', (-22 * m).toFixed(1), ' 13,', (-16 * m).toFixed(1), '" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"></path>',
+              '<path d="M -10,', (-29 * m).toFixed(1), ' Q 0,', (-34 * m).toFixed(1), ' 10,', (-29 * m).toFixed(1), '" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"></path>',
+              '<path d="M -7,', (-41 * m).toFixed(1), ' Q 0,', (-45 * m).toFixed(1), ' 7,', (-41 * m).toFixed(1), '" fill="none" stroke="#ffffff" stroke-width="2.0" stroke-linecap="round"></path>'
+            ].join('')
+          : '';
+
+        return [
+          '<path d="M -3.5,0 L -1.8,', (-48 * m).toFixed(1), ' L 1.8,', (-48 * m).toFixed(1), ' L 3.5,0 Z" fill="', trunkCol, '"></path>',
+          '<path d="M -18,', (-14 * m).toFixed(1), ' Q 0,', (-22 * m).toFixed(1), ' 18,', (-14 * m).toFixed(1), ' Q 0,', (-32 * m).toFixed(1), ' -18,', (-14 * m).toFixed(1), ' Z" fill="', boughDark, '"></path>',
+          '<path d="M -14,', (-27 * m).toFixed(1), ' Q 0,', (-34 * m).toFixed(1), ' 14,', (-27 * m).toFixed(1), ' Q 0,', (-44 * m).toFixed(1), ' -14,', (-27 * m).toFixed(1), ' Z" fill="', boughMid, '"></path>',
+          '<path d="M -10,', (-39 * m).toFixed(1), ' Q 0,', (-45 * m).toFixed(1), ' 10,', (-39 * m).toFixed(1), ' Q 0,', (-56 * m).toFixed(1), ' -10,', (-39 * m).toFixed(1), ' Z" fill="', boughTip, '"></path>',
+          snowCaps
+        ].join('');
+      }
+
+      function buildForegroundBushAsset(side, rimColor, darkCol, midCol, lightCol) {
+        if (side === 'left') {
+          return [
+            '<g>',
+              '<path d="M 0,146 L 0,34 C 24,28 46,42 62,62 C 82,66 96,86 92,108 C 106,118 108,136 96,146 Z" fill="', darkCol, '"></path>',
+              '<circle cx="24" cy="64" r="24" fill="', midCol, '"></circle>',
+              '<circle cx="52" cy="82" r="22" fill="', midCol, '"></circle>',
+              '<circle cx="18" cy="96" r="26" fill="', darkCol, '"></circle>',
+              '<circle cx="68" cy="112" r="24" fill="', midCol, '"></circle>',
+              '<circle cx="44" cy="118" r="24" fill="', lightCol, '" opacity="0.62"></circle>',
+              '<path d="M 28,37 C 44,42 54,51 62,62 C 82,66 96,86 92,108 C 105,118 107,135 96,145" fill="none" stroke="', rimColor, '" stroke-width="3.2" stroke-linecap="round" opacity="0.92"></path>',
+              '<path d="M 60,72 C 74,77 83,90 80,106 M 78,108 C 91,115 95,128 87,140" fill="none" stroke="', rimColor, '" stroke-width="2" stroke-linecap="round" opacity="0.72"></path>',
+            '</g>'
+          ].join('');
+        }
+        return [
+          '<g>',
+            '<path d="M 104,146 L 104,32 C 78,26 56,42 40,64 C 20,68 6,88 12,110 C -2,120 -2,138 10,146 Z" fill="', darkCol, '"></path>',
+            '<circle cx="80" cy="64" r="24" fill="', midCol, '"></circle>',
+            '<circle cx="52" cy="82" r="22" fill="', midCol, '"></circle>',
+            '<circle cx="86" cy="96" r="26" fill="', darkCol, '"></circle>',
+            '<circle cx="36" cy="112" r="24" fill="', midCol, '"></circle>',
+            '<circle cx="72" cy="118" r="24" fill="', lightCol, '" opacity="0.62"></circle>',
+            '<path d="M 86,33 C 94,36 100,44 103,54 L 103,144" fill="none" stroke="', rimColor, '" stroke-width="3.2" stroke-linecap="round" opacity="0.92"></path>',
+            '<path d="M 68,54 C 82,58 92,68 95,82 M 76,92 C 88,97 95,108 96,122" fill="none" stroke="', rimColor, '" stroke-width="2.1" stroke-linecap="round" opacity="0.78"></path>',
+          '</g>'
+        ].join('');
+      }
+
+      function getRoadMetrics(t) {
+        var cx = 200 + Math.sin(t * Math.PI * 1.85) * (6 + t * 24) - Math.cos(t * Math.PI * 0.9) * (3 + t * 6);
+        var halfW = 5 + Math.pow(t, 1.14) * 95;
+        return { cx: cx, halfW: halfW };
+      }
+
+      function getRouteSpoilerSvg(routeId) {
+        if (routeId === 'got') {
+          return [
+            '<svg width="118" height="68" viewBox="0 0 118 68" style="position:absolute; right:4px; bottom:0; opacity:0.34; pointer-events:none;">',
+              '<rect x="12" y="10" width="96" height="58" fill="#bae6fd" opacity="0.55"></rect>',
+              '<line x1="28" y1="10" x2="28" y2="68" stroke="#f8fafc" stroke-width="1.2"></line>',
+              '<line x1="52" y1="10" x2="52" y2="68" stroke="#f8fafc" stroke-width="1.2"></line>',
+              '<line x1="78" y1="10" x2="78" y2="68" stroke="#f8fafc" stroke-width="1.2"></line>',
+              '<rect x="58" y="42" width="16" height="26" fill="#0f172a"></rect>',
+            '</svg>'
+          ].join('');
+        }
+        if (routeId === 'hobbit') {
+          return [
+            '<svg width="112" height="68" viewBox="0 0 112 68" style="position:absolute; right:4px; bottom:0; opacity:0.32; pointer-events:none;">',
+              '<polygon points="6,68 38,24 54,40 72,10 92,38 108,68" fill="#ffffff"></polygon>',
+              '<polygon points="72,10 62,25 69,28 72,23 77,28 82,24" fill="#fef3c7"></polygon>',
+            '</svg>'
+          ].join('');
+        }
+        return [
+          '<svg width="116" height="68" viewBox="0 0 116 68" style="position:absolute; right:4px; bottom:0; opacity:0.30; pointer-events:none;">',
+            '<polygon points="14,68 14,28 28,28 33,38 33,68" fill="#e2e8f0"></polygon>',
+            '<polygon points="40,68 40,16 58,16 58,32 64,40 64,68" fill="#cbd5e1"></polygon>',
+            '<polygon points="72,68 72,26 94,26 94,68" fill="#e2e8f0"></polygon>',
+            '<line x1="84" y1="26" x2="84" y2="8" stroke="#f8fafc" stroke-width="2"></line>',
+            '<line x1="68" y1="12" x2="108" y2="18" stroke="#f8fafc" stroke-width="2"></line>',
+          '</svg>'
+        ].join('');
+      }
+
+      function renderMiViaje() {
+        var route = getActiveRoute();
+        var lvl = getLevelInfo();
+        var goalPct = Math.min(100, Math.round((state.stepsToday / state.dailyGoal) * 100));
+        var prog = route ? (state.routesProgress[route.id] || { km: 0 }) : { km: 0 };
+        var timeInfo = getTimeOfDayInfo();
+        var themeCfg = route ? getThemeConfig(route.id, prog.km, timeInfo) : { zoneLabel: 'Campamento Base' };
+        var routePct = route ? Math.min(100, Math.round((prog.km / route.totalKm) * 100)) : 0;
+        var avatarIcon = route ? route.avatar : '🧭';
+        var stepEmoji = route && route.stepIcon ? route.stepIcon : '👣';
+        var coinLabel = route && route.currencyLabel ? route.currencyLabel : 'Monedas';
+
+        var activeAdventureCard = '';
+        if (route) {
+          activeAdventureCard = [
+            '<div class="card">',
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">',
+                '<div style="min-width:0;">',
+                  '<div style="font-size:11px; font-weight:800; color:var(--theme-accent); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:4px;">Ruta Activa</div>',
+                  '<h3 style="margin:0; font-size:16px; line-height:1.35;">',
+                    esc(route.title), ' ',
+                    '<span class="sector-tag">', esc(themeCfg.zoneLabel), '</span>',
+                  '</h3>',
+                '</div>',
+                '<div style="text-align:right; flex-shrink:0;">',
+                  '<div style="font-size:24px; font-weight:900; color:var(--theme-accent); line-height:1;">', routePct, '%</div>',
+                  '<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">completado</div>',
+                '</div>',
+              '</div>',
+              '<div class="muted" style="margin:8px 0 14px 0;">Has avanzado <strong>', prog.km, ' km</strong> de un total de <strong>', route.totalKm, ' km</strong>.</div>',
+              '<div style="display:flex; flex-direction:column; align-items:center; gap:8px;">',
+                '<button class="btn btn-primary" style="padding:12px 24px;" data-action="open-world">',
+                  '<span>🧭</span><span>Abrir Ventana al Mundo</span><span>→</span>',
+                '</button>',
+                '<button class="text-link-danger" data-action="confirm-abandon-route">',
+                  '<span>Abandonar aventura</span>',
+                '</button>',
+              '</div>',
+            '</div>'
+          ].join('');
+        } else {
+          activeAdventureCard = [
+            '<div class="card" style="text-align:center;">',
+              '<div class="pill" style="margin-bottom:8px;">Campamento libre</div>',
+              '<h3 style="margin:0 0 6px 0; font-size:17px;">Sin aventura en curso</h3>',
+              '<p class="muted" style="margin:0 0 14px 0;">Elige una de las rutas disponibles en Explorar para comenzar tu próxima expedición.</p>',
+              '<button class="btn btn-gold" data-action="go-tab" data-id="explorar">',
+                '<span>Explorar rutas disponibles</span><span>→</span>',
+              '</button>',
+            '</div>'
+          ].join('');
+        }
+
+        var widgetCard = route
+          ? [
+              '<div class="card widget-clickable" data-action="open-world" title="Abrir Ventana al Mundo">',
+                '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">',
+                  '<span style="font-weight:700; font-size:14px;">Widget Nómada</span>',
+                  '<span style="display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--theme-accent); font-weight:700;">📱 Vista rápida en vivo</span>',
+                '</div>',
+                '<div style="padding:13px 14px; border-radius:var(--btn-radius); background:var(--bg-card-2); border:1px solid var(--border-subtle);">',
+                  '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">',
+                    '<div>',
+                      '<div style="font-size:11px; color:var(--theme-accent); font-weight:700;">', esc(themeCfg.zoneLabel), '</div>',
+                      '<div style="font-size:20px; font-weight:900; margin-top:3px; letter-spacing:0.2px;">', prog.km, ' / ', route.totalKm, ' km</div>',
+                    '</div>',
+                    '<div style="font-size:26px;">', stepEmoji, '</div>',
+                  '</div>',
+                  '<div class="progress-track" style="margin-top:10px;"><div class="progress-fill" style="width:', routePct, '%;"></div></div>',
+                '</div>',
+              '</div>'
+            ].join('')
+          : [
+              '<div class="card widget-clickable" data-action="go-tab" data-id="explorar">',
+                '<div style="display:flex; justify-content:space-between; align-items:center;">',
+                  '<div>',
+                    '<div style="font-size:11px; color:var(--theme-accent); font-weight:700;">📱 Widget móvil</div>',
+                    '<div style="font-size:14px; font-weight:800; margin-top:2px;">Selecciona una ruta para activar el acceso rápido</div>',
+                  '</div>',
+                  '<span style="font-size:22px;">🗺️</span>',
+                '</div>',
+              '</div>'
+            ].join('');
+
+        var devPanel = '';
+        if (state.devUnlocked) {
+          var jumpBtns = '';
+          if (route && route.id === 'hobbit') {
+            jumpBtns = [
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="15">Km 15</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="35">Km 35</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="72">Km 72</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="82">Km 82</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="88">Km 88</button>'
+            ].join('');
+          } else if (route && route.id === 'tlou') {
+            jumpBtns = [
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="15">Km 15</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="40">Km 40</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="75">Km 75</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="110">Km 110</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="148">Km 148</button>'
+            ].join('');
+          } else {
+            jumpBtns = [
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="20">Km 20</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="70">Km 70</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="130">Km 130</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="175">Km 175</button>',
+              '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-set-km" data-id="200">Km 200</button>'
+            ].join('');
+          }
+
+          devPanel = [
+            '<div class="card" style="border-color:var(--theme-accent);">',
+              '<div class="pill" style="margin-bottom:10px;">🛠️ Menú Secreto de Desarrollador</div>',
+              '<div style="font-size:11px; font-weight:700; color:var(--theme-accent); margin-bottom:6px;">Saltar directamente a kilómetro clave y abrir Ventana al Mundo:</div>',
+              '<div style="display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin-bottom:10px;">',
+                jumpBtns,
+              '</div>',
+              '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;">',
+                '<button class="btn btn-secondary" style="padding:8px 4px; font-size:11px;" data-action="dev-route" data-id="got">Game of Thrones</button>',
+                '<button class="btn btn-secondary" style="padding:8px 4px; font-size:11px;" data-action="dev-route" data-id="hobbit">El Hobbit</button>',
+                '<button class="btn btn-secondary" style="padding:8px 4px; font-size:11px;" data-action="dev-route" data-id="tlou">The Last of Us</button>',
+              '</div>',
+              '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:5px;">',
+                '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-time" data-id="auto">Hora Real</button>',
+                '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-time" data-id="day">Día Solar</button>',
+                '<button class="btn btn-secondary" style="padding:8px 2px; font-size:10px;" data-action="dev-time" data-id="deepnight">3:00 AM Aurora</button>',
+              '</div>',
+            '</div>'
+          ].join('');
+        }
+
+        return [
+          '<div class="card">',
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">',
+              '<div style="display:flex; align-items:center; gap:12px; min-width:0;">',
+                '<div style="width:48px; height:48px; border-radius:var(--btn-radius); background:var(--theme-pill-bg); border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">', avatarIcon, '</div>',
+                '<div style="min-width:0;">',
+                  '<div style="font-size:11px; color:var(--theme-accent); font-weight:800; letter-spacing:0.5px;">MI VIAJE • NIVEL ', lvl.level, '</div>',
+                  '<h2 style="margin:2px 0 0 0; font-size:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">', esc(state.userName), '</h2>',
+                  '<div class="xp-track"><div class="xp-fill" style="width:', lvl.xpPct, '%;"></div></div>',
+                  '<div style="font-size:10px; color:var(--text-muted); margin-top:3px;">', lvl.xpInLevel, ' / 200 XP para Nivel ', (lvl.level + 1), '</div>',
+                '</div>',
+              '</div>',
+              '<div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">',
+                '<div class="pill" title="Racha activa">🔥 ', state.streakDays, ' d</div>',
+                '<div class="pill" title="', esc(coinLabel), '">🪙 ', state.coins, ' ', esc(coinLabel), '</div>',
+              '</div>',
+            '</div>',
+          '</div>',
+
+          '<div class="card">',
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">',
+              '<span style="font-size:12px; font-weight:800; color:var(--theme-accent); text-transform:uppercase; letter-spacing:0.4px;">Progreso Diario</span>',
+              '<span style="font-size:12px; color:var(--text-muted);">Meta ', state.dailyGoal.toLocaleString(), ' pasos</span>',
+            '</div>',
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">',
+              '<div style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:var(--btn-radius); background:var(--bg-card-2); border:1px solid var(--border-subtle);">',
+                '<span style="font-size:26px; line-height:1;">', stepEmoji, '</span>',
+                '<div>',
+                  '<div style="font-size:17px; font-weight:800; line-height:1.15;">', state.stepsToday.toLocaleString(), '</div>',
+                  '<div style="font-size:11px; color:var(--text-muted);">pasos hoy</div>',
+                '</div>',
+              '</div>',
+              '<div style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:var(--btn-radius); background:var(--bg-card-2); border:1px solid var(--border-subtle);">',
+                '<span style="font-size:26px; line-height:1;">🧭</span>',
+                '<div>',
+                  '<div style="font-size:17px; font-weight:800; line-height:1.15;">', prog.km, ' km</div>',
+                  '<div style="font-size:11px; color:var(--text-muted);">en ruta</div>',
+                '</div>',
+              '</div>',
+            '</div>',
+            '<div class="mirror-track"><div class="mirror-fill" style="width:', goalPct, '%;"></div></div>',
+          '</div>',
+
+          activeAdventureCard,
+          widgetCard,
+
+          '<div class="card">',
+            '<div style="font-size:12px; font-weight:800; color:var(--theme-accent); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:12px;">Ajustes y Simulación</div>',
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">',
+              '<div>',
+                '<div style="font-weight:700; font-size:14px;">Apariencia visual</div>',
+                '<div class="muted">Alterna entre Modo Oscuro y Modo Pergamino</div>',
+              '</div>',
+              '<button class="btn btn-secondary" style="flex-shrink:0;" data-action="toggle-parchment">', (state.parchmentMode ? '📜 Pergamino' : '🌙 Oscuro'), '</button>',
+            '</div>',
+            '<div style="padding-top:12px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">',
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">',
+                '<span style="font-weight:700; font-size:14px;">Calibración de zancada</span>',
+                '<span class="pill">', state.strideCm, ' cm</span>',
+              '</div>',
+              '<input type="range" min="50" max="110" value="', state.strideCm, '" style="width:100%;" data-action="stride-range" />',
+            '</div>',
+            '<div style="padding-top:12px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">',
+              '<div style="font-weight:700; font-size:13px; margin-bottom:8px;">Simulación rápida de pasos</div>',
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">',
+                '<button class="btn btn-secondary" style="padding:9px 10px; font-size:12px;" data-action="manual-steps" data-id="1500">+1,500 pasos</button>',
+                '<button class="btn btn-secondary" style="padding:9px 10px; font-size:12px;" data-action="dev-add-km" data-id="15">+15 km en ruta</button>',
+              '</div>',
+            '</div>',
+            '<div style="padding-top:12px; display:flex; justify-content:space-between; align-items:center; gap:10px;">',
+              '<button class="btn btn-secondary" style="flex:1;" data-action="logout-reset">Restaurar inicio</button>',
+              '<span style="font-size:11px; color:var(--text-muted); cursor:pointer; padding:6px 8px;" data-action="dev-tap">Nómada RPG v14.0</span>',
+            '</div>',
+          '</div>',
+
+          devPanel
+        ].join('');
+      }
+
+      function renderExplorar() {
+        var activeRoute = getActiveRoute();
+        var filters = ['Todas', 'Fantasía', 'Supervivencia'];
+        var filterBtns = [];
+        for (var f = 0; f < filters.length; f++) {
+          var fname = filters[f];
+          var activeCls = state.exploreFilter === fname ? 'btn btn-filter-active' : 'btn btn-secondary';
+          filterBtns.push('<button class="' + activeCls + '" style="padding:7px 13px; font-size:12px;" data-action="filter-routes" data-id="' + esc(fname) + '">' + esc(fname) + '</button>');
+        }
+
+        var ruleBanner = activeRoute
+          ? [
+              '<div style="padding:10px 12px; border-radius:var(--btn-radius); background:var(--bg-card); border:1px solid var(--theme-accent); margin-bottom:14px; font-size:12px; line-height:1.45;">',
+                '<strong style="color:var(--theme-accent);">Expedición activa:</strong> Estás recorriendo <strong>', esc(activeRoute.shortName), '</strong>. Solo puedes avanzar en una ruta a la vez.',
+              '</div>'
+            ].join('')
+          : [
+              '<div style="padding:10px 12px; border-radius:var(--btn-radius); background:var(--bg-card); border:1px solid var(--border-subtle); margin-bottom:14px; font-size:12px; line-height:1.45;">',
+                '<strong style="color:var(--theme-accent);">Campamento libre:</strong> Elige tu próxima expedición para comenzar tu caminata.',
+              '</div>'
+            ].join('');
+
+        var cards = [];
+        for (var i = 0; i < ROUTES.length; i++) {
+          var r = ROUTES[i];
+          if (state.exploreFilter !== 'Todas' && r.theme !== state.exploreFilter) continue;
+          var p = state.routesProgress[r.id] || { km: 0 };
+          var isCurrent = activeRoute && activeRoute.id === r.id;
+          var isLocked = activeRoute && activeRoute.id !== r.id;
+          var routePct = Math.min(100, Math.round((p.km / r.totalKm) * 100));
+
+          var cardClasses = 'card';
+          if (isCurrent) cardClasses += ' route-card-active';
+          if (isLocked) cardClasses += ' route-card-locked';
+
+          var statusPill = isCurrent
+            ? '<span class="pill" style="background:rgba(74, 222, 128, 0.24); color:#bbf7d0; border-color:rgba(74, 222, 128, 0.5);">● En Curso</span>'
+            : (isLocked
+                ? '<span class="pill" style="background:rgba(51, 65, 85, 0.85); color:#e2e8f0; border-color:rgba(148, 163, 184, 0.35);">🔒 ' + (p.km > 0 ? 'Pausada' : 'Bloqueada') + '</span>'
+                : '<span class="pill" style="background:rgba(0,0,0,0.38); color:#ffffff;">' + esc(r.badgeLabel) + '</span>');
+
+          var primaryBtnHtml = '';
+          if (isCurrent) {
+            primaryBtnHtml = '<button class="btn btn-primary" style="flex:1.7;" data-action="continue-route" data-id="' + r.id + '">Continuar ruta →</button>';
+          } else if (isLocked) {
+            var lockedBtnLabel = p.km > 0 ? '🔒 Ruta en Pausa' : '🔒 Empezar desde cero';
+            primaryBtnHtml = '<button class="btn btn-locked" style="flex:1.7;" data-action="confirm-switch-route" data-id="' + r.id + '">' + lockedBtnLabel + '</button>';
+          } else {
+            primaryBtnHtml = '<button class="btn btn-primary" style="flex:1.7;" data-action="start-route" data-id="' + r.id + '">Iniciar aventura →</button>';
+          }
+
+          var progressLabel = p.km > 0
+            ? 'Avance registrado: <strong>' + p.km + ' / ' + r.totalKm + ' km</strong> (' + routePct + '%)'
+            : 'Distancia total: <strong>' + r.totalKm + ' km</strong> (0%)';
+
+          cards.push([
+            '<div class="', cardClasses, '" style="padding:0; overflow:hidden;">',
+              '<div style="padding:14px 16px; background:', r.bannerBg, '; color:#ffffff; position:relative; overflow:hidden;">',
+                getRouteSpoilerSvg(r.id),
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; position:relative; z-index:1;">',
+                  statusPill,
+                  '<span style="font-size:12px; font-weight:800; background:rgba(0,0,0,0.32); padding:3px 8px; border-radius:999px;">', r.totalKm, ' km</span>',
+                '</div>',
+                '<h3 style="margin:10px 0 2px 0; font-size:17px; position:relative; z-index:1;">', esc(r.title), '</h3>',
+                '<div style="font-size:12px; opacity:0.92; position:relative; z-index:1;">', esc(r.subtitle), '</div>',
+              '</div>',
+              '<div style="padding:14px 16px;">',
+                '<p class="muted" style="margin:0 0 10px 0;">', esc(r.summary), '</p>',
+                '<div style="margin-bottom:14px;">',
+                  '<div class="muted" style="font-size:12px;">', progressLabel, '</div>',
+                  '<div class="progress-track" style="height:6px; margin-top:6px;"><div class="progress-fill" style="width:', routePct, '%;"></div></div>',
+                '</div>',
+                '<div style="display:flex; align-items:center; gap:10px;">',
+                  '<button class="btn btn-secondary" style="flex:0.85;" data-action="route-story" data-id="', r.id, '">Historia</button>',
+                  primaryBtnHtml,
+                '</div>',
+              '</div>',
+            '</div>'
+          ].join(''));
+        }
+
+        return [
+          '<h2 style="margin:0 0 4px 0;">Explorar rutas</h2>',
+          '<p class="muted" style="margin:0 0 12px 0;">Elige tu próximo destino. Cada mundo tiene su propio paisaje, desafíos y compañeros de ruta.</p>',
+          ruleBanner,
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">', filterBtns.join(''), '</div>',
+          cards.join('')
+        ].join('');
+      }
+
+      function renderGotSceneSvg(cfg, timeInfo, hY, roadPolygon, grassEdges, roadTexture, footprints, km) {
+        var auroraSvg = '';
+        if (cfg.auroraActive) {
+          auroraSvg = [
+            '<g class="aurora-band" opacity="0.78">',
+              '<path d="M 18,', (hY - 118), ' C 85,', (hY - 156), ' 155,', (hY - 96), ' 230,', (hY - 144), ' C 295,', (hY - 178), ' 355,', (hY - 116), ' 392,', (hY - 134), '" fill="none" stroke="#34d399" stroke-width="15" stroke-linecap="round" opacity="0.50" filter="url(#softShadowBlur)"></path>',
+              '<path d="M 32,', (hY - 102), ' C 102,', (hY - 134), ' 170,', (hY - 82), ' 244,', (hY - 126), ' C 308,', (hY - 154), ' 360,', (hY - 102), ' 388,', (hY - 118), '" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" opacity="0.56" filter="url(#softShadowBlur)"></path>',
+            '</g>',
+            '<circle cx="', timeInfo.sunX, '" cy="', timeInfo.sunY, '" r="16" fill="#f8fafc" opacity="0.94"></circle>',
+            '<circle cx="', timeInfo.sunX, '" cy="', timeInfo.sunY, '" r="36" fill="rgba(224, 242, 254, 0.28)"></circle>',
+            '<ellipse cx="212" cy="', (hY + 88), '" rx="52" ry="18" fill="rgba(186, 230, 253, 0.16)" filter="url(#softShadowBlur)"></ellipse>'
+          ].join('');
+        } else if (!timeInfo.isNight && cfg.stageNum === 1) {
+          auroraSvg = '<circle cx="' + timeInfo.sunX + '" cy="' + timeInfo.sunY + '" r="92" fill="url(#gotSunGlow)"></circle>';
+        }
+
+        var stageBackdropSvg = '';
+        if (cfg.stageNum === 1) {
+          stageBackdropSvg = [
+            '<path d="M 0,', hY, ' L 0,', (hY - 22), ' Q 64,', (hY - 40), ' 132,', (hY - 24), ' Q 204,', (hY - 44), ' 276,', (hY - 25), ' Q 344,', (hY - 38), ' 400,', (hY - 20), ' L 400,', hY, ' Z" fill="#d97706" opacity="0.45"></path>',
+            '<g transform="translate(88,', hY, ')" opacity="0.72">',
+              '<rect x="-24" y="-36" width="48" height="36" fill="#b45309"></rect>',
+              '<rect x="-30" y="-44" width="12" height="44" fill="#92400e"></rect>',
+              '<rect x="18" y="-44" width="12" height="44" fill="#92400e"></rect>',
+              '<rect x="-8" y="-52" width="16" height="52" fill="#d97706"></rect>',
+            '</g>',
+            '<line x1="24" y1="', (hY + 26), '" x2="112" y2="', (hY + 22), '" stroke="#eab308" stroke-width="2" opacity="0.65"></line>',
+            '<line x1="286" y1="', (hY + 28), '" x2="376" y2="', (hY + 34), '" stroke="#eab308" stroke-width="2" opacity="0.65"></line>'
+          ].join('');
+        } else if (cfg.stageNum === 2) {
+          stageBackdropSvg = [
+            '<path d="M 0,', hY, ' L 0,', (hY - 26), ' Q 75,', (hY - 44), ' 155,', (hY - 26), ' Q 245,', (hY - 46), ' 330,', (hY - 28), ' L 400,', (hY - 22), ' L 400,', hY, ' Z" fill="#475569" opacity="0.55"></path>',
+            '<path d="M 18,', (hY + 24), ' Q 82,', (hY + 12), ' 128,', (hY + 32), ' Q 76,', (hY + 38), ' 18,', (hY + 24), ' Z" fill="#38bdf8" opacity="0.34"></path>',
+            '<g transform="translate(316,', hY, ')" opacity="0.74">',
+              '<polygon points="-24,0 -24,-42 -10,-30 0,-52 10,-28 24,-40 24,0" fill="#27272a"></polygon>',
+              '<rect x="-5" y="-14" width="10" height="14" fill="#09090b"></rect>',
+            '</g>'
+          ].join('');
+        } else if (cfg.stageNum === 3) {
+          stageBackdropSvg = [
+            '<path d="M 0,', hY, ' L 0,', (hY - 34), ' Q 68,', (hY - 62), ' 138,', (hY - 36), ' Q 212,', (hY - 68), ' 288,', (hY - 38), ' Q 348,', (hY - 58), ' 400,', (hY - 34), ' L 400,', hY, ' Z" fill="#334155" opacity="0.78"></path>',
+            '<polygon points="138,', (hY - 36), ' 126,', (hY - 22), ' 138,', (hY - 18), ' 148,', (hY - 22), '" fill="#f8fafc" opacity="0.72"></polygon>',
+            '<polygon points="288,', (hY - 38), ' 274,', (hY - 22), ' 288,', (hY - 17), ' 300,', (hY - 22), '" fill="#f8fafc" opacity="0.72"></polygon>',
+            '<g transform="translate(86,', (hY + 34), ')">',
+              '<path d="M -6,0 L -4,-34 L 4,-34 L 6,0 Z" fill="#f8fafc"></path>',
+              '<circle cx="0" cy="-38" r="14" fill="#dc2626"></circle>',
+              '<circle cx="-8" cy="-33" r="10" fill="#b91c1c"></circle>',
+              '<circle cx="8" cy="-33" r="10" fill="#b91c1c"></circle>',
+              '<circle cx="-1.5" cy="-16" r="1" fill="#dc2626"></circle>',
+              '<circle cx="1.5" cy="-16" r="1" fill="#dc2626"></circle>',
+              '<path d="M -2,-11 Q 0,-9 2,-11" fill="none" stroke="#dc2626" stroke-width="1.2"></path>',
+            '</g>'
+          ].join('');
+        } else {
+          var wg = cfg.wallGrowth || 0.5;
+          var wallTopY = hY - (28 + wg * 96);
+          var wallHeight = hY - wallTopY + 12;
+          stageBackdropSvg = [
+            '<path d="M 0,', hY, ' L 0,', (hY - 26), ' Q 95,', (hY - 40), ' 200,', (hY - 28), ' Q 305,', (hY - 40), ' 400,', (hY - 26), ' L 400,', hY, ' Z" fill="#94a3b8" opacity="0.65"></path>',
+            '<rect x="0" y="', wallTopY.toFixed(1), '" width="400" height="', wallHeight.toFixed(1), '" fill="url(#iceWallGrad)" opacity="0.94"></rect>',
+            '<line x1="58" y1="', wallTopY.toFixed(1), '" x2="56" y2="', hY, '" stroke="#f8fafc" stroke-width="1.4" opacity="0.65"></line>',
+            '<line x1="128" y1="', wallTopY.toFixed(1), '" x2="126" y2="', hY, '" stroke="#f8fafc" stroke-width="1.6" opacity="0.72"></line>',
+            '<line x1="274" y1="', wallTopY.toFixed(1), '" x2="276" y2="', hY, '" stroke="#f8fafc" stroke-width="1.6" opacity="0.72"></line>',
+            '<line x1="344" y1="', wallTopY.toFixed(1), '" x2="346" y2="', hY, '" stroke="#f8fafc" stroke-width="1.4" opacity="0.65"></line>',
+            '<path d="M 184,', hY, ' L 184,', (hY - 24), ' Q 200,', (hY - 32), ' 216,', (hY - 24), ' L 216,', hY, ' Z" fill="#090d16"></path>'
+          ].join('');
+        }
+
+        var rows = [0.06, 0.21, 0.38, 0.56];
+        var hFactors = [0.80, 1.18, 0.96, 1.14];
+        var treesSvg = [];
+        var gotShadowTint = cfg.stageNum === 4
+          ? 'rgba(30, 58, 95, 0.26)'
+          : (cfg.stageNum === 1 ? 'rgba(69, 26, 3, 0.30)' : 'rgba(15, 23, 42, 0.32)');
+
+        for (var idx = 0; idx < rows.length; idx++) {
+          var d = rows[idx];
+          var animD = ((d + (km * 11) / 100) % 0.84) + 0.04;
+          var y = hY + animD * (450 - hY);
+          var rm = getRoadMetrics(animD);
+          var isFar = animD < 0.22;
+          var scale = isFar ? (0.24 + animD * 0.72) : (0.34 + animD * 1.12);
+          var leftX = rm.cx - rm.halfW - (20 + animD * 32);
+          var rightX = rm.cx + rm.halfW + (20 + animD * 32);
+          var sh = buildLeftShadow(timeInfo.shadowLen * scale, 5.8 * scale, gotShadowTint);
+
+          var nodeA = '';
+          var nodeB = '';
+          if (cfg.stageNum === 1) {
+            nodeA = buildCloudTreeAsset({ treeDark: '#854d0e', treeMid: '#ca8a04', treeLight: '#eab308', treeGold: '#fde047' }, idx, hFactors[idx] * 0.78, isFar);
+            nodeB = buildCloudTreeAsset({ treeDark: '#65a30d', treeMid: '#84cc16', treeLight: '#bef264', treeGold: '#facc15' }, idx + 1, hFactors[(idx + 1) % hFactors.length] * 0.82, isFar);
+          } else if (cfg.stageNum === 2) {
+            nodeA = buildTallPineAsset({ isRockyGround: true }, idx, hFactors[idx] * 0.86, isFar, false);
+            nodeB = buildTallPineAsset({ isRockyGround: false, treeDark: '#1e293b', treeMid: '#334155', treeLight: '#475569' }, idx + 1, hFactors[(idx + 1) % hFactors.length] * 0.90, isFar, false);
+          } else if (cfg.stageNum === 3) {
+            nodeA = buildTallPineAsset({ isRockyGround: false, treeDark: '#0b2018', treeMid: '#133426', treeLight: '#1e4d38' }, idx, hFactors[idx] * 1.15, isFar, true);
+            nodeB = buildTallPineAsset({ isRockyGround: false, treeDark: '#0f172a', treeMid: '#1e293b', treeLight: '#334155' }, idx + 1, hFactors[(idx + 1) % hFactors.length] * 1.20, isFar, true);
+          } else {
+            nodeA = '<g opacity="0.65"><ellipse cx="0" cy="-3" rx="14" ry="5" fill="#cbd5e1"></ellipse></g>';
+            nodeB = '<g opacity="0.65"><ellipse cx="0" cy="-3" rx="16" ry="5" fill="#cbd5e1"></ellipse></g>';
+          }
+
+          treesSvg.push(
+            '<g transform="translate(' + leftX.toFixed(1) + ',' + y.toFixed(1) + ') scale(' + scale.toFixed(2) + ')">' + sh + nodeA + '</g>',
+            '<g transform="translate(' + rightX.toFixed(1) + ',' + y.toFixed(1) + ') scale(' + (scale * 1.04).toFixed(2) + ')">' + sh + nodeB + '</g>'
+          );
+        }
+
+        var fgGotSvg = '';
+        if (cfg.stageNum === 1) {
+          fgGotSvg = [
+            '<g transform="translate(0, 314)">', buildForegroundBushAsset('left', '#fde047', '#3f6212', '#65a30d', '#a3e635'), '</g>',
+            '<g transform="translate(296, 314)">', buildForegroundBushAsset('right', '#fde047', '#3f6212', '#65a30d', '#a3e635'), '</g>'
+          ].join('');
+        } else if (cfg.stageNum === 3) {
+          fgGotSvg = [
+            '<g transform="translate(0, 314)">', buildForegroundBushAsset('left', '#bae6fd', '#0f172a', '#1e293b', '#475569'), '</g>',
+            '<g transform="translate(296, 314)">', buildForegroundBushAsset('right', '#bae6fd', '#0f172a', '#1e293b', '#475569'), '</g>'
+          ].join('');
+        }
+
+        return [
+          '<defs>',
+            '<filter id="softShadowBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.4"></feGaussianBlur></filter>',
+            '<radialGradient id="gotSunGlow" cx="50%" cy="50%" r="50%">',
+              '<stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"></stop>',
+              '<stop offset="45%" stop-color="#facc15" stop-opacity="0.36"></stop>',
+              '<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"></stop>',
+            '</radialGradient>',
+            '<linearGradient id="gotGroundGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="', cfg.groundTop, '"></stop>',
+              '<stop offset="100%" stop-color="', cfg.groundBottom, '"></stop>',
+            '</linearGradient>',
+            '<linearGradient id="gotRoadGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="', cfg.roadFar, '"></stop>',
+              '<stop offset="100%" stop-color="', cfg.roadNear, '"></stop>',
+            '</linearGradient>',
+            '<linearGradient id="iceWallGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="#e0f2fe"></stop>',
+              '<stop offset="52%" stop-color="#7dd3fc"></stop>',
+              '<stop offset="100%" stop-color="#1e3a8a"></stop>',
+            '</linearGradient>',
+            '<linearGradient id="gotMistGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="', cfg.fogColor, '" stop-opacity="0"></stop>',
+              '<stop offset="50%" stop-color="', cfg.fogColor, '" stop-opacity="', cfg.fogOpacity, '"></stop>',
+              '<stop offset="100%" stop-color="', cfg.fogColor, '" stop-opacity="0"></stop>',
+            '</linearGradient>',
+          '</defs>',
+          auroraSvg,
+          stageBackdropSvg,
+          '<rect x="0" y="', hY, '" width="400" height="', (460 - hY), '" fill="url(#gotGroundGrad)"></rect>',
+          '<polygon points="', roadPolygon, '" fill="url(#gotRoadGrad)"></polygon>',
+          grassEdges.join(''),
+          roadTexture.join(''),
+          footprints.join(''),
+          '<rect x="0" y="', (hY - 24), '" width="400" height="52" fill="url(#gotMistGrad)"></rect>',
+          treesSvg.join(''),
+          fgGotSvg
+        ].join('');
+      }
+
+      function renderHobbitSceneSvg(cfg, timeInfo, hY, phaseShift, roadPolygon, grassEdges, roadTexture, footprints) {
+        var mz = cfg.mountainZoom;
+        var rows = [0.06, 0.21, 0.38, 0.56];
+        var hFactors = [0.76, 1.20, 0.94, 1.14];
+        var treesSvg = [];
+        var hobbitShadowTint = cfg.isRockyGround ? 'rgba(48, 30, 16, 0.34)' : 'rgba(18, 38, 16, 0.34)';
+
+        for (var idx = 0; idx < rows.length; idx++) {
+          var d = rows[idx];
+          var animD = ((d + phaseShift / 100) % 0.84) + 0.04;
+          var y = hY + animD * (450 - hY);
+          var rm = getRoadMetrics(animD);
+          var isFar = animD < 0.22;
+          var scale = isFar ? (0.24 + animD * 0.72) : (0.34 + animD * 1.12);
+          var leftX = rm.cx - rm.halfW - (20 + animD * 32);
+          var rightX = rm.cx + rm.halfW + (20 + animD * 32);
+          var sh = buildLeftShadow(timeInfo.shadowLen * scale, 6.0 * scale, hobbitShadowTint);
+          var treeOpacity = isFar ? '0.78' : '1';
+
+          var treeA = cfg.usePines
+            ? buildTallPineAsset(cfg, idx, hFactors[idx], isFar, false)
+            : buildCloudTreeAsset(cfg, idx, hFactors[idx], isFar);
+          var treeB = cfg.usePines
+            ? buildTallPineAsset(cfg, idx + 1, hFactors[(idx + 1) % hFactors.length], isFar, false)
+            : buildCloudTreeAsset(cfg, idx + 1, hFactors[(idx + 1) % hFactors.length], isFar);
+
+          treesSvg.push(
+            '<g transform="translate(' + leftX.toFixed(1) + ',' + y.toFixed(1) + ') scale(' + scale.toFixed(2) + ')" opacity="' + treeOpacity + '">' + sh + treeA + '</g>',
+            '<g transform="translate(' + rightX.toFixed(1) + ',' + y.toFixed(1) + ') scale(' + (scale * 1.04).toFixed(2) + ')" opacity="' + treeOpacity + '">' + sh + treeB + '</g>'
+          );
+        }
+
+        var lonelyMountainSvg = [
+          '<g transform="translate(200,', (hY + mz.dropY).toFixed(1), ') scale(', mz.scale, ')" opacity="', mz.opacity, '">',
+            '<polygon points="-148,0 -84,-104 -34,-68 0,-138 38,-74 92,-112 152,0" fill="#1e293b"></polygon>',
+            '<polygon points="0,-138 38,-74 92,-112 152,0 14,0" fill="#0f172a"></polygon>',
+            '<polygon points="-84,-104 -99,-80 -86,-76 -78,-84 -68,-76 -58,-85" fill="#f8fafc" opacity="0.9"></polygon>',
+            '<polygon points="0,-138 -20,-102 -8,-96 0,-106 10,-95 21,-102" fill="#ffffff" opacity="0.95"></polygon>',
+            '<polygon points="92,-112 75,-85 86,-80 94,-89 104,-81 112,-87" fill="#f1f5f9" opacity="0.9"></polygon>',
+            '<path d="M -22,0 C -22,-26 22,-26 22,0 Z" fill="#020617"></path>',
+            '<ellipse cx="0" cy="-7" rx="15" ry="8" fill="', (mz.dragonFireActive ? 'rgba(239, 68, 68, 0.72)' : 'rgba(239, 68, 68, 0.25)'), '"></ellipse>',
+          '</g>'
+        ].join('');
+
+        var dragonSvg = '';
+        if (mz.dragonVisible) {
+          dragonSvg = [
+            '<g transform="translate(200,', (hY - 82), ')">',
+              '<g class="dragon-orbit">',
+                '<path class="dragon-wings" d="M 0,0 C -18,-18 -42,-16 -54,-4 C -36,-2 -20,2 -8,8 C -16,14 -24,18 -30,22 C -14,18 -4,12 0,10 C 4,12 14,18 30,22 C 24,18 16,14 8,8 C 20,2 36,-2 54,-4 C 42,-16 18,-18 0,0 Z" fill="#090d16"></path>',
+                '<path d="M -2,-8 L 0,-22 L 2,-8 L 1,24 L 0,34 L -1,24 Z" fill="#090d16"></path>',
+                (mz.dragonFireActive ? '<circle cx="0" cy="-24" r="6" fill="rgba(249, 115, 22, 0.78)"></circle>' : ''),
+              '</g>',
+            '</g>'
+          ].join('');
+        }
+
+        var stageDetails = '';
+        if (cfg.stage === 'shire') {
+          stageDetails = [
+            '<g transform="translate(62,', (hY + 18), ')">',
+              '<path d="M -14,7 Q -26,12 -38,16 Q -22,17 -8,11 Z" fill="rgba(18, 38, 16, 0.34)" filter="url(#softShadowBlur)"></path>',
+              '<ellipse cx="0" cy="4" rx="22" ry="11" fill="#3f6212"></ellipse>',
+              '<circle cx="0" cy="4" r="6" fill="#ca8a04" stroke="#422006" stroke-width="1.5"></circle>',
+              '<rect x="9" y="-9" width="4" height="8" fill="#78350f"></rect>',
+              '<circle cx="11" cy="-12" r="2.5" fill="#f8fafc" class="smoke-puff"></circle>',
+            '</g>',
+            '<g transform="translate(332,', (hY + 24), ')">',
+              '<path d="M -10,1 Q -32,9 -52,16 Q -26,17 -4,8 Z" fill="rgba(18, 38, 16, 0.38)" filter="url(#softShadowBlur)"></path>',
+              '<ellipse cx="0" cy="2" rx="18" ry="4.5" fill="#3f2b14" opacity="0.88"></ellipse>',
+              '<rect x="-12" y="-12" width="24" height="12" fill="#d97706"></rect>',
+              '<polygon points="-16,-12 0,-22 16,-12" fill="#ca8a04"></polygon>',
+              '<rect x="-3" y="-6" width="6" height="6" fill="', (timeInfo.isNight ? '#fde047' : '#451a03'), '"></rect>',
+              '<circle cx="-13" cy="2.5" r="2.4" fill="#64748b"></circle>',
+              '<circle cx="-9" cy="3.2" r="2.0" fill="#475569"></circle>',
+              '<circle cx="13" cy="2.2" r="3.4" fill="#166534"></circle>',
+              '<circle cx="16" cy="2.8" r="2.8" fill="#365314"></circle>',
+            '</g>',
+            '<g transform="translate(106,374)">',
+              buildLeftShadow(28, 3.6, 'rgba(18, 38, 16, 0.38)'),
+              '<ellipse cx="0" cy="8.2" rx="6.5" ry="2.2" fill="#4d7c0f" opacity="0.72"></ellipse>',
+              '<rect x="-1.8" y="0" width="3.6" height="8" rx="1.5" fill="#fef3c7"></rect>',
+              '<path d="M -7,0 C -7,-8 7,-8 7,0 Z" fill="#dc2626"></path>',
+              '<circle cx="-2.4" cy="-3.2" r="1.2" fill="#ffffff"></circle>',
+              '<circle cx="2.4" cy="-2.4" r="1.1" fill="#ffffff"></circle>',
+            '</g>',
+            '<line x1="88" y1="348" x2="132" y2="342" stroke="#92400e" stroke-width="3"></line>',
+            '<line x1="268" y1="342" x2="312" y2="348" stroke="#92400e" stroke-width="3"></line>'
+          ].join('');
+        }
+
+        var rockyGroundSvg = '';
+        if (cfg.isRockyGround) {
+          var boulders = [
+            { x: 142, y: 294, rx: 11, ry: 6, c: '#64748b' },
+            { x: 256, y: 312, rx: 14, ry: 7, c: '#475569' },
+            { x: 162, y: 348, rx: 12, ry: 6, c: '#78716c' },
+            { x: 234, y: 368, rx: 15, ry: 8, c: '#57534e' },
+            { x: 124, y: 392, rx: 18, ry: 9, c: '#475569' },
+            { x: 274, y: 398, rx: 17, ry: 8, c: '#64748b' }
+          ];
+          var bParts = [];
+          for (var b = 0; b < boulders.length; b++) {
+            var rItem = boulders[b];
+            bParts.push('<ellipse cx="' + rItem.x + '" cy="' + rItem.y + '" rx="' + rItem.rx + '" ry="' + rItem.ry + '" fill="' + rItem.c + '" stroke="#1e293b" stroke-width="1"></ellipse>');
+          }
+          rockyGroundSvg = bParts.join('');
+        }
+
+        var rimCol = mz.dragonFireActive ? '#fdba74' : '#bef264';
+        var fgSvg = !cfg.isRockyGround
+          ? [
+              '<g transform="translate(0, 314)">', buildForegroundBushAsset('left', rimCol, '#0e2414', '#16361f', '#4d7c0f'), '</g>',
+              '<g transform="translate(296, 314)">', buildForegroundBushAsset('right', rimCol, '#0e2414', '#16361f', '#4d7c0f'), '</g>'
+            ].join('')
+          : '';
+
+        return [
+          '<defs>',
+            '<filter id="softShadowBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.8"></feGaussianBlur></filter>',
+            '<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">',
+              '<stop offset="0%" stop-color="#fef08a" stop-opacity="0.92"></stop>',
+              '<stop offset="45%" stop-color="#fb923c" stop-opacity="0.34"></stop>',
+              '<stop offset="100%" stop-color="#fb923c" stop-opacity="0"></stop>',
+            '</radialGradient>',
+            '<linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="', cfg.groundTop, '"></stop>',
+              '<stop offset="100%" stop-color="', cfg.groundBottom, '"></stop>',
+            '</linearGradient>',
+            '<linearGradient id="roadDepthGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="', cfg.roadFar, '" stop-opacity="0.88"></stop>',
+              '<stop offset="100%" stop-color="', cfg.roadNear, '" stop-opacity="1"></stop>',
+            '</linearGradient>',
+            '<linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="', cfg.fogColor, '" stop-opacity="0"></stop>',
+              '<stop offset="48%" stop-color="', cfg.fogColor, '" stop-opacity="', cfg.fogOpacity, '"></stop>',
+              '<stop offset="100%" stop-color="', cfg.fogColor, '" stop-opacity="0"></stop>',
+            '</linearGradient>',
+          '</defs>',
+          '<circle cx="', timeInfo.sunX, '" cy="', timeInfo.sunY, '" r="98" fill="url(#sunGlow)"></circle>',
+          '<path d="M 0,', hY, ' L 0,', (hY - 24), ' Q 34,', (hY - 48), ' 72,', (hY - 30), ' Q 112,', (hY - 54), ' 156,', (hY - 32), ' Q 204,', (hY - 56), ' 254,', (hY - 28), ' Q 304,', (hY - 52), ' 352,', (hY - 26), ' Q 380,', (hY - 40), ' 400,', (hY - 24), ' L 400,', hY, ' Z" fill="', cfg.mountainBack, '" opacity="0.58"></path>',
+          lonelyMountainSvg,
+          dragonSvg,
+          '<rect x="0" y="', hY, '" width="400" height="', (460 - hY), '" fill="url(#groundGrad)"></rect>',
+          stageDetails,
+          '<polygon points="', roadPolygon, '" fill="url(#roadDepthGrad)"></polygon>',
+          grassEdges.join(''),
+          roadTexture.join(''),
+          rockyGroundSvg,
+          footprints.join(''),
+          '<rect x="0" y="', (hY - 26), '" width="400" height="56" fill="url(#mistGrad)"></rect>',
+          treesSvg.join(''),
+          fgSvg
+        ].join('');
+      }
+
+      function renderTlouSceneSvg(cfg, hY, roadPolygon, footprints) {
+        var wornCenterLine = [
+          '<line x1="200" y1="', (hY + 12), '" x2="199" y2="', (hY + 23), '" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,5" opacity="0.32"></line>',
+          '<line x1="198" y1="', (hY + 56), '" x2="197" y2="', (hY + 72), '" stroke="#d4d4d8" stroke-width="1.8" stroke-dasharray="7,6" opacity="0.38"></line>',
+          '<ellipse cx="197.5" cy="', (hY + 66), '" rx="5" ry="2.2" fill="#4b3b2b" opacity="0.65"></ellipse>',
+          '<line x1="196" y1="', (hY + 114), '" x2="195" y2="', (hY + 134), '" stroke="#e4e4e7" stroke-width="2.3" stroke-dasharray="8,7" opacity="0.34"></line>',
+          '<ellipse cx="195.5" cy="', (hY + 124), '" rx="6.5" ry="2.8" fill="#3f3326" opacity="0.72"></ellipse>',
+          '<line x1="194" y1="', (hY + 182), '" x2="193" y2="', (hY + 206), '" stroke="#f4f4f5" stroke-width="2.8" stroke-dasharray="9,8" opacity="0.28"></line>'
+        ].join('');
+
+        var crackedAsphaltAndDryWeeds = [
+          '<path d="M 193,', (hY + 16), ' L 198,', (hY + 34), ' L 191,', (hY + 52), ' L 201,', (hY + 70), '" fill="none" stroke="#090b0d" stroke-width="1.2" opacity="0.78"></path>',
+          '<path d="M 196,', (hY + 86), ' L 178,', (hY + 112), ' L 166,', (hY + 126), ' M 178,', (hY + 112), ' L 185,', (hY + 128), ' M 196,', (hY + 96), ' L 216,', (hY + 122), '" fill="none" stroke="#080a0c" stroke-width="1.8" opacity="0.85"></path>',
+          '<path d="M 193,', (hY + 148), ' L 164,', (hY + 182), ' L 146,', (hY + 206), ' M 164,', (hY + 182), ' L 174,', (hY + 202), ' M 193,', (hY + 162), ' L 225,', (hY + 196), ' L 236,', (hY + 214), '" fill="none" stroke="#07090b" stroke-width="2.3" opacity="0.88"></path>',
+          '<path d="M 178,', (hY + 112), ' C 174,', (hY + 102), ' 171,', (hY + 99), ' 169,', (hY + 96), ' M 178,', (hY + 112), ' C 179,', (hY + 102), ' 181,', (hY + 99), ' 183,', (hY + 95), '" fill="none" stroke="#5c5334" stroke-width="1.9" stroke-linecap="round"></path>',
+          '<path d="M 164,', (hY + 182), ' C 158,', (hY + 168), ' 155,', (hY + 162), ' 152,', (hY + 157), ' M 164,', (hY + 182), ' C 164,', (hY + 166), ' 165,', (hY + 159), ' 166,', (hY + 153), ' M 164,', (hY + 182), ' C 170,', (hY + 170), ' 173,', (hY + 165), ' 176,', (hY + 160), '" fill="none" stroke="#736338" stroke-width="2.2" stroke-linecap="round"></path>',
+          '<path d="M 118,', (hY + 62), ' C 113,', (hY + 50), ' 110,', (hY + 46), ' 107,', (hY + 43), ' M 122,', (hY + 64), ' C 121,', (hY + 50), ' 123,', (hY + 45), ' 125,', (hY + 41), ' M 280,', (hY + 76), ' C 284,', (hY + 62), ' 287,', (hY + 57), ' 290,', (hY + 53), ' M 276,', (hY + 78), ' C 274,', (hY + 64), ' 272,', (hY + 59), ' 269,', (hY + 55), '" fill="none" stroke="#3d4029" stroke-width="2.1" stroke-linecap="round"></path>',
+          '<ellipse cx="120" cy="', (hY + 65), '" rx="9" ry="4" fill="#5c5334" opacity="0.72"></ellipse>',
+          '<ellipse cx="278" cy="', (hY + 79), '" rx="10" ry="4.5" fill="#736338" opacity="0.68"></ellipse>'
+        ].join('');
+
+        var weatheredQzBus = [
+          '<g transform="translate(342,', (hY + 64), ') rotate(7.5) scale(0.72)" data-action="checkpoint-info" data-id="0" style="cursor:pointer;">',
+            '<path d="M -22,16 L -58,24 L -12,24 Z" fill="rgba(18, 22, 18, 0.20)" filter="url(#softShadowBlur)"></path>',
+            '<rect x="-26" y="-22" width="52" height="36" rx="5" fill="#6e5626" stroke="#332612" stroke-width="1.6"></rect>',
+            '<path d="M -24,-20 L 24,-20 L 24,-10 L -24,-10 Z" fill="#4a391b" opacity="0.78"></path>',
+            '<ellipse cx="-14" cy="-2" rx="9" ry="5" fill="#5c2b18" opacity="0.80"></ellipse>',
+            '<ellipse cx="12" cy="4" rx="11" ry="6" fill="#4a2213" opacity="0.76"></ellipse>',
+            '<path d="M -18,-15 L -10,-15 L -10,-7 L -18,-7 Z" fill="#181c20" opacity="0.85"></path>',
+            '<path d="M -6,-15 L 2,-15 L 2,-7 L -6,-7 Z" fill="#27272a" opacity="0.74"></path>',
+            '<path d="M 6,-15 L 14,-15 L 14,-7 L 6,-7 Z" fill="#181c20" opacity="0.86"></path>',
+            '<line x1="-26" y1="2" x2="26" y2="2" stroke="#332612" stroke-width="1.6"></line>',
+            '<circle cx="-15" cy="14" r="6.5" fill="#18181b" stroke="#52525b" stroke-width="1.3"></circle>',
+            '<circle cx="15" cy="16" r="6.5" fill="#18181b" stroke="#52525b" stroke-width="1.3"></circle>',
+            '<path d="M -25,18 C -22,7 -19,4 -16,2 M -15,18 C -14,8 -12,5 -10,3 M 8,19 C 10,9 13,6 15,4 M 16,19 C 19,10 22,7 25,5" fill="none" stroke="#5c5334" stroke-width="2.1" stroke-linecap="round"></path>',
+          '</g>'
+        ].join('');
+
+        var qzGroundedSignLeft = [
+          '<g transform="translate(226,', (hY + 96), ')" data-action="checkpoint-info" data-id="0" style="cursor:pointer;">',
+            '<path d="M -2,2 L -30,11 L 4,9 Z" fill="rgba(18, 22, 18, 0.20)" filter="url(#softShadowBlur)"></path>',
+            '<line x1="0" y1="2" x2="0" y2="-28" stroke="#334155" stroke-width="2.8" stroke-linecap="round"></line>',
+            '<g transform="translate(2, -16) rotate(-3)">',
+              '<rect x="-46" y="-9" width="92" height="18" rx="2.5" fill="#4f2818" stroke="#29150c" stroke-width="1.4"></rect>',
+              '<circle cx="-41" cy="-5" r="1.2" fill="#94a3b8"></circle>',
+              '<circle cx="41" cy="-5" r="1.2" fill="#94a3b8"></circle>',
+              '<circle cx="-41" cy="5" r="1.2" fill="#94a3b8"></circle>',
+              '<circle cx="41" cy="5" r="1.2" fill="#94a3b8"></circle>',
+              '<text x="0" y="3" text-anchor="middle" fill="#e7e5e4" font-size="6.1" font-weight="800" letter-spacing="0.25">QZ • AUTOPISTA DE CUARENTENA</text>',
+            '</g>',
+            '<path d="M -4,3 C -2,-1 0,-3 2,-5 M 2,3 C 4,0 6,-2 8,-4" fill="none" stroke="#5c5334" stroke-width="1.7" stroke-linecap="round"></path>',
+          '</g>'
+        ].join('');
+
+        var barricadeKm40Lower = [
+          '<g transform="translate(256,', (hY + 152), ') scale(0.92)" data-action="checkpoint-info" data-id="1" style="cursor:pointer;">',
+            '<path d="M -18,6 L -54,16 L 12,15 Z" fill="rgba(18, 22, 18, 0.22)" filter="url(#softShadowBlur)"></path>',
+            '<path d="M -22,6 L -20,-34 L -17,-34 L -15,6 Z" fill="#3f3326"></path>',
+            '<path d="M -20,-18 L -32,-28 M -17,-23 L -5,-33 M -19,-30 L -26,-40" fill="none" stroke="#57493a" stroke-width="2.1" stroke-linecap="round"></path>',
+            '<line x1="-30" y1="7" x2="18" y2="-1" stroke="#475569" stroke-width="2.8" stroke-linecap="round"></line>',
+            '<rect x="-12" y="-7" width="30" height="12" rx="1.8" fill="#6b341d" stroke="#381910" stroke-width="1.3"></rect>',
+            '<line x1="-7" y1="-7" x2="-7" y2="7" stroke="#381910" stroke-width="1.8"></line>',
+            '<line x1="13" y1="-7" x2="13" y2="7" stroke="#381910" stroke-width="1.8"></line>',
+            '<line x1="3" y1="6" x2="3" y2="-22" stroke="#334155" stroke-width="2.6" stroke-linecap="round"></line>',
+            '<polygon points="3,-30 -7,-14 13,-14" fill="#85641b" stroke="#381910" stroke-width="1.4"></polygon>',
+            '<text x="3" y="-16.5" text-anchor="middle" fill="#18181b" font-size="10" font-weight="900">!</text>',
+          '</g>'
+        ].join('');
+
+        var ruinedCitySkyline = [
+          '<g fill="#586166" stroke="#3f4649" stroke-width="0.8" opacity="0.56">',
+            '<polygon points="24,', hY, ' 24,', (hY - 66), ' 44,', (hY - 52), ' 54,', (hY - 78), ' 68,', (hY - 78), ' 68,', hY, '"></polygon>',
+            '<polygon points="82,', hY, ' 82,', (hY - 94), ' 112,', (hY - 94), ' 118,', (hY - 62), ' 118,', hY, '"></polygon>',
+            '<polygon points="132,', hY, ' 132,', (hY - 58), ' 164,', (hY - 58), ' 172,', (hY - 38), ' 172,', hY, '"></polygon>',
+            '<polygon points="228,', hY, ' 228,', (hY - 68), ' 254,', (hY - 86), ' 266,', (hY - 86), ' 266,', hY, '"></polygon>',
+            '<polygon points="282,', hY, ' 282,', (hY - 102), ' 314,', (hY - 102), ' 314,', (hY - 74), ' 326,', (hY - 60), ' 326,', hY, '"></polygon>',
+            '<polygon points="338,', hY, ' 338,', (hY - 54), ' 376,', (hY - 54), ' 376,', hY, '"></polygon>',
+          '</g>',
+          '<g fill="#1f2937" opacity="0.52">',
+            '<rect x="89" y="', (hY - 84), '" width="5" height="6"></rect>',
+            '<rect x="99" y="', (hY - 84), '" width="5" height="6"></rect>',
+            '<rect x="99" y="', (hY - 70), '" width="5" height="6"></rect>',
+            '<rect x="290" y="', (hY - 90), '" width="5" height="6"></rect>',
+            '<rect x="301" y="', (hY - 90), '" width="5" height="6"></rect>',
+            '<rect x="290" y="', (hY - 74), '" width="5" height="6"></rect>',
+          '</g>',
+          '<g stroke="#64748b" stroke-width="1.3" fill="none" opacity="0.6">',
+            '<line x1="112" y1="', (hY - 94), '" x2="128" y2="', (hY - 62), '"></line>',
+            '<line x1="112" y1="', (hY - 78), '" x2="124" y2="', (hY - 78), '"></line>',
+            '<path d="M 164,', (hY - 46), ' Q 196,', (hY - 58), ' 228,', (hY - 48), '" stroke="#475569" stroke-width="3"></path>',
+            '<line x1="258" y1="', (hY - 86), '" x2="258" y2="', (hY - 116), '" stroke="#64748b" stroke-width="2.2"></line>',
+            '<line x1="234" y1="', (hY - 110), '" x2="294" y2="', (hY - 98), '" stroke="#64748b" stroke-width="2.2"></line>',
+            '<line x1="286" y1="', (hY - 109), '" x2="286" y2="', (hY - 92), '" stroke="#64748b" stroke-width="1.1"></line>',
+          '</g>'
+        ].join('');
+
+        return [
+          '<defs>',
+            '<filter id="softShadowBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.2"></feGaussianBlur></filter>',
+            '<radialGradient id="tlouRedBeaconGlow" cx="50%" cy="50%" r="50%">',
+              '<stop offset="0%" stop-color="#ef4444" stop-opacity="0.88"></stop>',
+              '<stop offset="48%" stop-color="#dc2626" stop-opacity="0.34"></stop>',
+              '<stop offset="100%" stop-color="#dc2626" stop-opacity="0"></stop>',
+            '</radialGradient>',
+            '<linearGradient id="asphaltGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="#363d31"></stop>',
+              '<stop offset="100%" stop-color="#141814"></stop>',
+            '</linearGradient>',
+            '<linearGradient id="tlouRoadGrad" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="', cfg.roadFar, '"></stop>',
+              '<stop offset="100%" stop-color="', cfg.roadNear, '"></stop>',
+            '</linearGradient>',
+            '<linearGradient id="tlouBaseMist" x1="0" y1="0" x2="0" y2="1">',
+              '<stop offset="0%" stop-color="#cbd2c4" stop-opacity="0"></stop>',
+              '<stop offset="45%" stop-color="#d4d9ce" stop-opacity="0.54"></stop>',
+              '<stop offset="100%" stop-color="#cbd2c4" stop-opacity="0"></stop>',
+            '</linearGradient>',
+          '</defs>',
+          ruinedCitySkyline,
+          '<rect x="0" y="', hY, '" width="400" height="', (460 - hY), '" fill="url(#asphaltGrad)"></rect>',
+          '<polygon points="', roadPolygon, '" fill="url(#tlouRoadGrad)"></polygon>',
+          wornCenterLine,
+          crackedAsphaltAndDryWeeds,
+          footprints.join(''),
+          weatheredQzBus,
+          qzGroundedSignLeft,
+          barricadeKm40Lower,
+          '<rect x="0" y="', (hY - 26), '" width="400" height="58" fill="url(#tlouBaseMist)"></rect>',
+          '<g transform="translate(80, 366) rotate(-7)">',
+            '<path d="M -24,12 L -68,24 L -10,24 Z" fill="rgba(18, 22, 18, 0.20)" filter="url(#softShadowBlur)"></path>',
+            '<path d="M -32,12 L -28,-6 L -12,-15 L 14,-14 L 26,-4 L 32,12 Z" fill="#6e3622" stroke="#381910" stroke-width="1.6"></path>',
+            '<ellipse cx="-18" cy="2" rx="9" ry="5" fill="#5c2816" opacity="0.78"></ellipse>',
+            '<ellipse cx="6" cy="5" rx="11" ry="5.5" fill="#4f2011" opacity="0.72"></ellipse>',
+            '<polygon points="-14,-13 10,-12 7,-4 -16,-5" fill="#181c20" opacity="0.76"></polygon>',
+            '<line x1="-10" y1="-13" x2="-12" y2="-4" stroke="#3f1d12" stroke-width="1.5"></line>',
+            '<path d="M -34,13 C -31,5 -28,2 -25,0 M -26,13 C -24,6 -22,3 -20,1 M 18,13 C 21,6 24,3 27,1 M 26,13 C 29,7 32,4 35,2 M -8,13 C -6,6 -4,3 -2,1" fill="none" stroke="#5c5334" stroke-width="2.2" stroke-linecap="round"></path>',
+            '<circle cx="-18" cy="13" r="6.5" fill="#18181b" stroke="#52525b" stroke-width="1.4"></circle>',
+            '<circle cx="17" cy="13" r="6.5" fill="#18181b" stroke="#52525b" stroke-width="1.4"></circle>',
+          '</g>',
+          '<g transform="translate(342, 362) rotate(14)">',
+            '<path d="M -4,14 L -38,24 L 4,24 Z" fill="rgba(18, 22, 18, 0.19)" filter="url(#softShadowBlur)"></path>',
+            '<line x1="0" y1="14" x2="0" y2="-38" stroke="#334155" stroke-width="4.5" stroke-linecap="round"></line>',
+            '<rect x="-6" y="-48" width="12" height="24" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.3"></rect>',
+            '<circle cx="0" cy="-40" r="14" fill="url(#tlouRedBeaconGlow)" class="tlou-red-beacon"></circle>',
+            '<circle cx="0" cy="-40" r="3.6" fill="#ef4444"></circle>',
+            '<circle cx="0" cy="-32" r="3" fill="#3f3f46"></circle>',
+            '<path d="M 0,-36 Q 14,-24 18,-8" fill="none" stroke="#0f172a" stroke-width="1.2"></path>',
+            '<path d="M 1,12 C -5,0 4,-14 -1,-28" fill="none" stroke="#4d532b" stroke-width="2.3" stroke-linecap="round"></path>',
+          '</g>'
+        ].join('');
+      }
+
+      function renderWalkerByTheme(routeId, shadowFill, cfg) {
+        if (routeId === 'got') {
+          var furLv = cfg && typeof cfg.furThickness === 'number' ? cfg.furThickness : 1;
+          var hasSnow = !!(cfg && cfg.snowOnShoulders);
+          var furSpread = furLv >= 3 ? 6 : (furLv === 2 ? 3.5 : 1.5);
+          var shoulderSnow = hasSnow
+            ? '<path d="M 56,31 Q 75,26 94,31" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"></path>'
+            : '';
+          var extraFurTufts = furLv >= 1
+            ? [
+                '<circle cx="', (62 - furSpread).toFixed(1), '" cy="36" r="5" fill="#78716c"></circle>',
+                '<circle cx="', (88 + furSpread).toFixed(1), '" cy="36" r="5" fill="#57534e"></circle>',
+                (furLv >= 2 ? '<circle cx="75" cy="34" r="6" fill="#a8a29e"></circle>' : '')
+              ].join('')
+            : '';
+
+          return [
+            '<svg width="144" height="114" viewBox="0 0 144 114">',
+              '<defs>',
+                '<filter id="walkerShadowBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.8"></feGaussianBlur></filter>',
+              '</defs>',
+              '<path d="M 66,94 Q 28,100 6,111 Q 36,113 72,101 Z" fill="', shadowFill, '" filter="url(#walkerShadowBlur)"></path>',
+              '<path class="cape-anim" d="M ', (60 - furSpread).toFixed(1), ' 31 L ', (90 + furSpread).toFixed(1), ' 31 L ', (97 + furSpread).toFixed(1), ' 80 L ', (55 - furSpread).toFixed(1), ' 80 Z" fill="#1e293b" stroke="#475569" stroke-width="1.2"></path>',
+              extraFurTufts,
+              shoulderSnow,
+              '<path d="M 67,15 C 67,10 85,10 85,15 L 88,26 L 64,26 Z" fill="#0f172a"></path>',
+              '<line x1="88" y1="54" x2="108" y2="78" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"></line>',
+              '<line x1="86" y1="52" x2="94" y2="58" stroke="#eab308" stroke-width="2.6" stroke-linecap="round"></line>',
+              '<path d="M 66 76 L 73 76 L 72 97 L 65 97 Z M 79 76 L 86 76 L 87 97 L 80 97 Z" fill="#090d16"></path>',
+            '</svg>'
+          ].join('');
+        }
+
+        if (routeId === 'tlou') {
+          return [
+            '<svg width="154" height="118" viewBox="0 0 154 118">',
+              '<defs>',
+                '<filter id="walkerShadowBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.4"></feGaussianBlur></filter>',
+                '<filter id="flashlightBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.4"></feGaussianBlur></filter>',
+                '<linearGradient id="flashlightConeGrad" x1="0" y1="0" x2="0.8" y2="1">',
+                  '<stop offset="0%" stop-color="#fef9c3" stop-opacity="0.54"></stop>',
+                  '<stop offset="45%" stop-color="#fde68a" stop-opacity="0.22"></stop>',
+                  '<stop offset="82%" stop-color="#fef08a" stop-opacity="0.06"></stop>',
+                  '<stop offset="100%" stop-color="#fef08a" stop-opacity="0"></stop>',
+                '</linearGradient>',
+              '</defs>',
+              '<polygon points="94,58 144,98 86,112" fill="url(#flashlightConeGrad)" filter="url(#flashlightBlur)"></polygon>',
+              '<path d="M 66,95 Q 30,100 6,111 Q 36,113 72,101 Z" fill="rgba(18, 22, 18, 0.20)" filter="url(#walkerShadowBlur)"></path>',
+              '<path d="M 56,28 C 55,24 62,22 66,24 L 66,64 C 60,65 55,61 55,55 Z" fill="#5c4028" stroke="#291d12" stroke-width="1.5"></path>',
+              '<rect x="61" y="29" width="22" height="12" rx="3" fill="#4d5d46"></rect>',
+              '<rect x="63" y="29" width="24" height="31" rx="7" fill="#3b4737"></rect>',
+              '<path class="cape-anim" d="M 65 34 L 86 34 L 89 77 L 63 77 Z" fill="#1e293b"></path>',
+              '<circle cx="75" cy="20" r="8" fill="#0f172a"></circle>',
+              '<rect x="85" y="56" width="8" height="4" rx="1.5" fill="#94a3b8"></rect>',
+              '<circle cx="94" cy="58" r="2.2" fill="#fef9c3"></circle>',
+              '<path d="M 66 76 L 73 76 L 72 97 L 65 97 Z M 78 76 L 85 76 L 86 97 L 79 97 Z" fill="#090d16"></path>',
+            '</svg>'
+          ].join('');
+        }
+
+        return [
+          '<svg width="144" height="114" viewBox="0 0 144 114">',
+            '<defs>',
+              '<filter id="walkerShadowBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.8"></feGaussianBlur></filter>',
+              '<radialGradient id="povTorchGlow" cx="58%" cy="46%" r="50%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.52"></stop><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"></stop></radialGradient>',
+            '</defs>',
+            '<path d="M 66,94 Q 24,100 0,112 Q 34,113 72,101 Z" fill="', shadowFill, '" filter="url(#walkerShadowBlur)"></path>',
+            '<circle cx="76" cy="52" r="34" fill="url(#povTorchGlow)"></circle>',
+            '<line x1="92" y1="24" x2="96" y2="98" stroke="#78350f" stroke-width="3" stroke-linecap="round"></line>',
+            '<path class="cape-anim" d="M 64 32 L 88 32 L 93 76 L 59 76 Z" fill="#1e3a2f"></path>',
+            '<rect x="65" y="34" width="22" height="24" rx="6" fill="#78350f" stroke="#451a03" stroke-width="1.5"></rect>',
+            '<circle cx="76" cy="21" r="8" fill="#1c1917"></circle>',
+            '<path d="M 66 75 L 73 75 L 72 97 L 65 97 Z M 79 75 L 86 75 L 87 97 L 80 97 Z" fill="#0f172a"></path>',
+          '</svg>'
+        ].join('');
+      }
+
+      function renderVentanaAlMundo() {
+        var route = getActiveRoute() || ROUTES[0];
+        var prog = state.routesProgress[route.id] || { km: 0 };
+        var timeInfo = getTimeOfDayInfo();
+        var cfg = getThemeConfig(route.id, prog.km, timeInfo);
+        var hY = cfg.horizonY;
+        var phaseShift = (prog.km * 13) % 100;
+        var remainingKm = Math.max(0, Number((route.totalKm - prog.km).toFixed(2)));
+
+        var leftPts = [];
+        var rightPts = [];
+        for (var rs = 0; rs <= 18; rs++) {
+          var rt = rs / 18;
+          var ry = hY + rt * (460 - hY);
+          var rm = getRoadMetrics(rt);
+          var jagL = route.id === 'tlou' && rs > 2 ? Math.sin(rs * 2.7) * 3.2 : 0;
+          var jagR = route.id === 'tlou' && rs > 2 ? Math.cos(rs * 2.3) * 3.2 : 0;
+          leftPts.push((rm.cx - rm.halfW + jagL).toFixed(1) + ',' + ry.toFixed(1));
+          rightPts.unshift((rm.cx + rm.halfW + jagR).toFixed(1) + ',' + ry.toFixed(1));
+        }
+        var roadPolygon = leftPts.concat(rightPts).join(' ');
+
+        var grassEdges = [];
+        var edgeSteps = [0.16, 0.28, 0.42, 0.56, 0.70, 0.84];
+        for (var eIdx = 0; eIdx < edgeSteps.length; eIdx++) {
+          var et = edgeSteps[eIdx];
+          var ey = hY + et * (460 - hY);
+          var em = getRoadMetrics(et);
+          if (route.id === 'tlou') {
+            grassEdges.push(
+              '<path d="M ' + (em.cx - em.halfW - 3).toFixed(1) + ',' + ey.toFixed(1) + ' L ' + (em.cx - em.halfW - 7).toFixed(1) + ',' + (ey - 8).toFixed(1) + ' M ' + (em.cx - em.halfW + 1).toFixed(1) + ',' + ey.toFixed(1) + ' L ' + (em.cx - em.halfW - 1).toFixed(1) + ',' + (ey - 9).toFixed(1) + '" stroke="#5c5334" stroke-width="1.8" stroke-linecap="round"></path>',
+              '<path d="M ' + (em.cx + em.halfW + 3).toFixed(1) + ',' + (ey + 2).toFixed(1) + ' L ' + (em.cx + em.halfW + 7).toFixed(1) + ',' + (ey - 6).toFixed(1) + ' M ' + (em.cx + em.halfW - 1).toFixed(1) + ',' + (ey + 2).toFixed(1) + ' L ' + (em.cx + em.halfW + 1).toFixed(1) + ',' + (ey - 7).toFixed(1) + '" stroke="#736338" stroke-width="1.8" stroke-linecap="round"></path>'
+            );
+          } else {
+            grassEdges.push(
+              '<ellipse cx="' + (em.cx - em.halfW).toFixed(1) + '" cy="' + ey.toFixed(1) + '" rx="' + (4.5 + et * 6).toFixed(1) + '" ry="2.4" fill="' + cfg.roadEdge + '"></ellipse>',
+              '<ellipse cx="' + (em.cx + em.halfW).toFixed(1) + '" cy="' + (ey + 3).toFixed(1) + '" rx="' + (4.5 + et * 6).toFixed(1) + '" ry="2.4" fill="' + cfg.roadEdge + '"></ellipse>',
+              '<circle cx="' + (em.cx - em.halfW - 6).toFixed(1) + '" cy="' + (ey - 2).toFixed(1) + '" r="1.5" fill="#fef08a" opacity="0.85"></circle>'
+            );
+          }
+        }
+
+        var roadTexture = [];
+        var texSteps = [0.32, 0.48, 0.64, 0.76];
+        for (var tx = 0; tx < texSteps.length; tx++) {
+          var tt = texSteps[tx];
+          var ty = hY + tt * (460 - hY);
+          var tm = getRoadMetrics(tt);
+          var offsetX = (tx % 2 === 0 ? -0.32 : 0.28) * tm.halfW;
+          roadTexture.push(
+            '<ellipse cx="' + (tm.cx + offsetX).toFixed(1) + '" cy="' + ty.toFixed(1) + '" rx="3.2" ry="1.6" fill="#92400e" opacity="0.55"></ellipse>',
+            '<line x1="' + (tm.cx - offsetX - 4).toFixed(1) + '" y1="' + (ty + 4).toFixed(1) + '" x2="' + (tm.cx - offsetX + 4).toFixed(1) + '" y2="' + (ty + 2).toFixed(1) + '" stroke="#451a03" stroke-width="1.3" opacity="0.5"></line>'
+          );
+        }
+
+        var footprints = [];
+        var fpFill = route.id === 'got'
+          ? (cfg.stageNum === 4 ? 'rgba(56, 189, 248, 0.34)' : 'rgba(28, 25, 23, 0.34)')
+          : (route.id === 'tlou' ? 'rgba(18, 22, 18, 0.28)' : 'rgba(253, 224, 71, 0.34)');
+        for (var fp = 0; fp < 5; fp++) {
+          var ft = 0.85 + fp * 0.028;
+          var fy = hY + ft * (456 - hY);
+          var fm = getRoadMetrics(ft);
+          var fx = fm.cx + (fp % 2 === 0 ? -6 : 6);
+          footprints.push('<ellipse cx="' + fx.toFixed(1) + '" cy="' + fy.toFixed(1) + '" rx="3.2" ry="5.5" fill="' + fpFill + '"></ellipse>');
+        }
+
+        var sceneSvgInner = '';
+        if (route.id === 'got') {
+          sceneSvgInner = renderGotSceneSvg(cfg, timeInfo, hY, roadPolygon, grassEdges, roadTexture, footprints, prog.km);
+        } else if (route.id === 'tlou') {
+          sceneSvgInner = renderTlouSceneSvg(cfg, hY, roadPolygon, footprints);
+        } else {
+          sceneSvgInner = renderHobbitSceneSvg(cfg, timeInfo, hY, phaseShift, roadPolygon, grassEdges, roadTexture, footprints);
+        }
+
+        var landmarks = [];
+        for (var cIdx = 0; cIdx < route.checkpoints.length; cIdx++) {
+          var cp = route.checkpoints[cIdx];
+          if (route.id === 'tlou' && (cp.km === 15 || cp.km === 40)) continue;
+
+          var diff = cp.km - prog.km;
+          if (diff >= -3 && diff <= 26) {
+            var lt = Math.max(0.16, Math.min(0.66, 0.64 - (diff / 26) * 0.48));
+            var ly = hY + lt * (452 - hY);
+            var lm = getRoadMetrics(lt);
+            var lx = lm.cx + (cIdx % 2 === 0 ? -(lm.halfW + 30) : (lm.halfW + 30));
+            var leftPct = Math.max(18, Math.min(82, (lx / 400) * 100)).toFixed(1);
+            var topPct = Math.max(44, Math.min(76, (ly / 460) * 100)).toFixed(1);
+            var iconEmoji = cp.icon === 'inn' ? '🏰' : (cp.icon === 'debris' ? '⚔️' : (cp.icon === 'web' ? '🌲' : (cp.icon === 'lake' ? '❄️' : '🧊')));
+            var signText = 'Km ' + cp.km + ' • ' + cp.name;
+
+            landmarks.push(
+              '<div class="landmark-hit" style="left:' + leftPct + '%; top:' + topPct + '%;" data-action="checkpoint-info" data-id="' + cIdx + '">' +
+                '<div style="font-size:22px; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.65));">' + iconEmoji + '</div>' +
+                '<div class="wood-sign">', esc(signText), '</div>' +
+              '</div>'
+            );
+          }
+        }
+
+        var particles = [];
+        var pSpots = [
+          { l: '16%', t: '34%', d: '0s' },
+          { l: '74%', t: '40%', d: '0.6s' },
+          { l: '32%', t: '50%', d: '1.2s' },
+          { l: '58%', t: '28%', d: '1.8s' },
+          { l: '46%', t: '44%', d: '2.4s' },
+          { l: '84%', t: '30%', d: '0.9s' },
+          { l: '24%', t: '24%', d: '1.5s' },
+          { l: '66%', t: '52%', d: '2.1s' }
+        ];
+        var pCount = (route.id === 'got' && cfg.blizzardHeavy) ? 8 : 5;
+        var pType = cfg.particleType || 'leaf';
+        for (var pIdx = 0; pIdx < pCount; pIdx++) {
+          var ps = pSpots[pIdx];
+          if (pType === 'rain') {
+            particles.push('<span class="particle-rain" style="left:' + ps.l + '; top:' + ps.t + '; animation-delay:' + ps.d + ';"></span>');
+          } else if (pType === 'snow') {
+            particles.push('<span class="particle-snow" style="left:' + ps.l + '; top:' + ps.t + '; width:5px; height:5px; animation-delay:' + ps.d + ';"></span>');
+          } else if (pType === 'ash') {
+            particles.push('<span class="particle-ash" style="left:' + ps.l + '; top:' + ps.t + '; width:5px; height:5px; background:' + cfg.particleColor + '; animation-delay:' + ps.d + ';"></span>');
+          } else {
+            particles.push('<span class="particle-leaf" style="left:' + ps.l + '; top:' + ps.t + '; width:7px; height:7px; background:' + cfg.particleColor + '; animation-delay:' + ps.d + ';"></span>');
+          }
+        }
+
+        var shadowFill = route.id === 'tlou'
+          ? 'rgba(18, 22, 18, 0.20)'
+          : (route.id === 'got' && cfg.stageNum === 4
+              ? 'rgba(30, 58, 95, 0.26)'
+              : (cfg.isRockyGround ? 'rgba(48, 30, 16, 0.34)' : 'rgba(18, 38, 16, 0.34)'));
+
+        var climateBtnLabel = timeInfo.isNight ? '🌌 Aurora' : '☀️ Día';
+
+        return [
+          '<div class="pov-stage">',
+            '<div class="sky-backdrop" style="background:', cfg.skyGradient, ';"></div>',
+
+            '<div class="glass-hud">',
+              '<button class="back-glass-btn" data-action="close-world">',
+                '<span>←</span><span>Volver</span>',
+              '</button>',
+              '<div style="min-width:0; flex:1;">',
+                '<div style="font-size:10px; font-weight:800; color:var(--theme-accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Km ', prog.km, ' / ', route.totalKm, ' • ', esc(timeInfo.label), '</div>',
+                '<div style="font-size:12px; font-weight:700; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">', esc(route.shortName), '</div>',
+              '</div>',
+              '<div class="hud-controls">',
+                '<button class="hud-icon-btn" data-action="cycle-world-climate" title="Alternar Día / Noche-Aurora">',
+                  '<span>', climateBtnLabel, '</span>',
+                '</button>',
+              '</div>',
+            '</div>',
+
+            '<svg viewBox="0 0 400 460" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; z-index:1;">',
+              sceneSvgInner,
+            '</svg>',
+
+            particles.join(''),
+            landmarks.join(''),
+
+            '<div class="walker-pov">',
+              renderWalkerByTheme(route.id, shadowFill, cfg),
+            '</div>',
+
+            '<div class="pov-bottom-caption">',
+              '<div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; margin-bottom:8px;">',
+                '<span>Sector: <strong>', esc(cfg.zoneLabel), '</strong></span>',
+                '<span>Faltan: <strong>', remainingKm, ' km</strong></span>',
+              '</div>',
+              '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">',
+                '<button class="pov-quick-btn" data-action="world-add-km" data-id="0.5">+0.5 km</button>',
+                '<button class="pov-quick-btn" data-action="world-add-km" data-id="5">+5 km</button>',
+                '<button class="pov-quick-btn" data-action="world-add-km" data-id="20">+20 km</button>',
+              '</div>',
+            '</div>',
+          '</div>'
+        ].join('');
+      }
+
+      function renderSensores() {
+        var syncMeta = state.lastSyncTime ? ' • Última lectura: ' + state.lastSyncTime : '';
+        var healthCardBody = '';
+
+        if (!state.healthConnected) {
+          healthCardBody = [
+            '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">',
+              '<span style="font-weight:700; font-size:15px;">Apple HealthKit & Google Health Connect</span>',
+              '<span class="pill">Listo</span>',
+            '</div>',
+            '<div style="padding:12px; border-radius:var(--btn-radius); background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:14px;">',
+              '<div style="font-size:12px; font-weight:800; color:var(--theme-accent); margin-bottom:4px;">Antes de solicitar el permiso del sistema</div>',
+              '<p class="muted" style="margin:0;">Nómada usa los pasos de tu reloj o teléfono para hacer avanzar a tu personaje en el mapa virtual. Acepta el permiso en el siguiente paso para sincronizar tus datos sin gastar batería.</p>',
+            '</div>',
+            '<button class="btn btn-primary btn-full" data-action="connect-health">Conectar</button>'
+          ].join('');
+        } else {
+          healthCardBody = [
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">',
+              '<span style="font-weight:700; font-size:15px;">Sincronización de salud activa</span>',
+              '<span class="pill" style="background:rgba(74, 222, 128, 0.16); color:#4ade80;">✓ Conectado</span>',
+            '</div>',
+            '<p class="muted" style="margin:0 0 12px 0;">Fuente: <strong>', esc(state.healthSourceLabel), '</strong>', esc(syncMeta), '</p>',
+            '<button class="btn btn-primary btn-full" style="margin-bottom:10px;" data-action="sync-health-now">Sincronizar ahora (+850 pasos)</button>',
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">',
+              '<button class="btn btn-secondary" data-action="manage-permissions">Gestionar permisos</button>',
+              '<button class="btn btn-danger" data-action="disconnect-health">Desconectar</button>',
+            '</div>'
+          ].join('');
+        }
+
+        return [
+          '<h2 style="margin:0 0 6px 0;">Sensores y Salud</h2>',
+          '<p class="muted" style="margin:0 0 14px 0;">Conecta los sensores de movimiento de tu teléfono o reloj inteligente para convertir cada caminata real en avance épico.</p>',
+
+          '<div class="card">',
+            healthCardBody,
+          '</div>',
+
+          '<div class="card">',
+            '<div style="font-weight:700; margin-bottom:4px;">Registro manual de pasos</div>',
+            '<p class="muted" style="margin:0 0 12px 0;">Alternativa disponible si prefieres registrar caminatas manualmente o probar desde el navegador.</p>',
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">',
+              '<button class="btn btn-secondary" data-action="manual-steps" data-id="500">+500 pasos</button>',
+              '<button class="btn btn-secondary" data-action="manual-steps" data-id="1500">+1,500 pasos</button>',
+            '</div>',
+            '<div style="display:flex; gap:8px;">',
+              '<input id="manual-steps-input" class="input-field" style="margin-bottom:0;" type="number" min="50" max="50000" placeholder="Ej. 2400 pasos" />',
+              '<button class="btn btn-primary" style="flex-shrink:0;" data-action="manual-steps-custom">Sumar</button>',
+            '</div>',
+          '</div>',
+
+          '<div class="card">',
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">',
+              '<div>',
+                '<div style="font-weight:700;">Modo GPS (Opcional)</div>',
+                '<div class="muted">Mayor precisión en exteriores (Consume más batería).</div>',
+              '</div>',
+              '<button class="btn btn-secondary" data-action="toggle-gps">', (state.gpsEnabled ? 'Activo' : 'Apagado'), '</button>',
+            '</div>',
+          '</div>'
+        ].join('');
+      }
+
+      function renderLogros() {
+        var activeRoute = getActiveRoute();
+        var guildTitle = activeRoute ? ('El Gremio • ' + activeRoute.guildTitle) : 'El Gremio';
+        var guildSub = activeRoute ? ('Compañeros activos en ' + activeRoute.shortName) : 'Viajeros activos hoy';
+        var peers = activeRoute
+          ? activeRoute.peers
+          : [
+              { id: 'jon', name: 'Jon Snow', km: 28.4, avatar: '🐺' },
+              { id: 'arya', name: 'Arya', km: 24.1, avatar: '🗡️' },
+              { id: 'samwell', name: 'Samwell Tarly', km: 19.6, avatar: '📜' }
+            ];
+
+        var peerRows = [];
+        for (var i = 0; i < peers.length; i++) {
+          var peer = peers[i];
+          var isSent = !!state.motivatedPeers[peer.id];
+          peerRows.push([
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; border-radius:var(--btn-radius); background:var(--bg-card-2); border:1px solid var(--border-subtle);', (i < peers.length - 1 ? ' margin-bottom:8px;' : ''), '">',
+              '<div style="display:flex; align-items:center; gap:10px; min-width:0;">',
+                '<div style="width:36px; height:36px; border-radius:var(--btn-radius); background:var(--theme-pill-bg); border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">', peer.avatar, '</div>',
+                '<div style="min-width:0;">',
+                  '<div style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">', esc(peer.name), ': <span style="color:var(--theme-accent); font-weight:800;">', peer.km, ' km</span></div>',
+                  '<div style="font-size:11px; color:var(--text-muted);">En marcha hoy</div>',
+                '</div>',
+              '</div>',
+              '<button class="motivate-btn', (isSent ? ' sent' : ''), '" data-action="motivate-peer" data-id="', esc(peer.id), '" data-name="', esc(peer.name), '">',
+                '<span>⚡</span><span>', (isSent ? 'Motivado' : 'Motivar'), '</span>',
+              '</button>',
+            '</div>'
+          ].join(''));
+        }
+
+        var gotKm = (state.routesProgress.got && state.routesProgress.got.km) || 0;
+        var hobbitKm = (state.routesProgress.hobbit && state.routesProgress.hobbit.km) || 0;
+        var tlouKm = (state.routesProgress.tlou && state.routesProgress.tlou.km) || 0;
+
+        var medals = [
+          { icon: '🏅', title: 'Primer Paso', desc: 'Comienza tu primer recorrido', unlocked: true },
+          { icon: '🔥', title: 'Racha de 7 Días', desc: 'Mantén una semana activa', unlocked: state.streakDays >= 7 },
+          { icon: '🧭', title: '15 Kilómetros', desc: 'Supera los 15 km en una ruta', unlocked: Math.max(gotKm, hobbitKm, tlouKm) >= 15 },
+          { icon: '🧊', title: 'Castle Black', desc: 'Alcanza los 200 km hasta el Muro', unlocked: gotKm >= 200 },
+          { icon: '🐉', title: 'Sombra de Smaug', desc: 'Llega al Km 85 en El Hobbit', unlocked: hobbitKm >= 85 },
+          { icon: '🏙️', title: 'Zona de Cuarentena', desc: 'Completa los 150 km de TLoU', unlocked: tlouKm >= 150 }
+        ];
+
+        var unlockedCount = 0;
+        var medalCards = [];
+        for (var m = 0; m < medals.length; m++) {
+          var md = medals[m];
+          if (md.unlocked) unlockedCount += 1;
+          medalCards.push([
+            '<div style="padding:12px 8px; border-radius:var(--btn-radius); background:var(--bg-card-2); border:1px solid ', (md.unlocked ? 'var(--theme-accent)' : 'var(--border-subtle)'), '; text-align:center; position:relative;">',
+              (!md.unlocked ? '<span style="position:absolute; top:5px; right:6px; font-size:11px;">🔒</span>' : ''),
+              '<div style="font-size:24px;', (!md.unlocked ? ' filter:grayscale(1) opacity(0.45);' : ''), '">', md.icon, '</div>',
+              '<div style="font-size:11px; font-weight:800; margin-top:5px;', (!md.unlocked ? ' opacity:0.75;' : ''), '">', esc(md.title), '</div>',
+              '<div style="font-size:10px; color:var(--text-muted); margin-top:2px; line-height:1.25;">', esc(md.desc), '</div>',
+            '</div>'
+          ].join(''));
+        }
+
+        return [
+          '<h2 style="margin:0 0 4px 0;">Logros y Gremio</h2>',
+          '<p class="muted" style="margin:0 0 14px 0;">Tus medallas desbloqueadas y compañeros de travesía.</p>',
+
+          '<div class="card">',
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">',
+              '<span style="font-weight:700; font-size:14px;">Medallas del Explorador</span>',
+              '<span class="pill">', unlockedCount, ' / ', medals.length, '</span>',
+            '</div>',
+            '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">',
+              medalCards.join(''),
+            '</div>',
+          '</div>',
+
+          '<div class="card">',
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">',
+              '<div>',
+                '<div style="font-weight:700; font-size:15px;">', esc(guildTitle), '</div>',
+                '<div style="font-size:11px; color:var(--text-muted);">', esc(guildSub), '</div>',
+              '</div>',
+              '<span class="pill">+5 XP por toque</span>',
+            '</div>',
+            peerRows.join(''),
+          '</div>'
+        ].join('');
+      }
+
+      function renderBottomNav() {
+        var tabs = [
+          { id: 'viaje', icon: '🧭', label: 'Mi Viaje' },
+          { id: 'explorar', icon: '🗺️', label: 'Explorar' },
+          { id: 'sensores', icon: '📡', label: 'Sensores' },
+          { id: 'logros', icon: '🏆', label: 'Logros' }
+        ];
+        var parts = ['<nav class="bottom-nav">'];
+        for (var i = 0; i < tabs.length; i++) {
+          var t = tabs[i];
+          var cls = state.activeTab === t.id ? 'nav-btn active' : 'nav-btn';
+          parts.push(
+            '<button class="' + cls + '" data-action="go-tab" data-id="' + t.id + '">' +
+              '<span style="font-size:18px;">' + t.icon + '</span>' +
+              '<span>' + t.label + '</span>' +
+            '</button>'
+          );
+        }
+        parts.push('</nav>');
+        return parts.join('');
+      }
+
+      function applyBodyThemeClasses() {
+        var activeRoute = getActiveRoute();
+        document.body.classList.remove('route-theme-got', 'route-theme-hobbit', 'route-theme-tlou', 'theme-parchment');
+        if (state.parchmentMode) {
+          document.body.classList.add('theme-parchment');
+        } else if (activeRoute) {
+          document.body.classList.add('route-theme-' + activeRoute.id);
+        } else {
+          document.body.classList.add('route-theme-got');
+        }
+      }
+
+      function render() {
+        try {
+          applyBodyThemeClasses();
+          var container = document.getElementById('app');
+          if (!container) return;
+
+          var bodyHtml = '';
+          var isWorldFull = state.activeTab === 'mundo';
+
+          if (isWorldFull) {
+            bodyHtml = renderVentanaAlMundo();
+          } else if (state.activeTab === 'explorar') {
+            bodyHtml = renderExplorar();
+          } else if (state.activeTab === 'sensores') {
+            bodyHtml = renderSensores();
+          } else if (state.activeTab === 'logros') {
+            bodyHtml = renderLogros();
+          } else {
+            bodyHtml = renderMiViaje();
+          }
+
+          var toastHtml = state.toastMessage
+            ? '<div class="toast-banner"><span>' + esc(state.toastMessage) + '</span><span style="color:var(--theme-accent);">✓</span></div>'
+            : '';
+
+          container.innerHTML = [
+            toastHtml,
+            '<main class="content-area', (isWorldFull ? ' full-bleed' : ''), '">', bodyHtml, '</main>',
+            (isWorldFull ? '' : renderBottomNav())
+          ].join('');
+        } catch (err) {
+          var fallbackDiv = document.getElementById('app');
+          if (fallbackDiv) {
+            fallbackDiv.innerHTML = '<div style="padding:24px; color:#fca5a5;">Error al dibujar Nómada: ' + esc(err && err.message ? err.message : String(err)) + '</div>';
+          }
+        }
+      }
+
+      window.NomadaSensors = {
+        setNativeStatus: function (connected, label) {
+          state.healthConnected = !!connected;
+          state.healthSourceLabel = label || (connected ? 'Apple HealthKit / Health Connect' : 'Sin vincular');
+          if (connected) state.lastSyncTime = formatClockNow();
+          saveState();
+          render();
+        },
+        applyNativeSteps: function (stepCount, sourceLabel) {
+          if (typeof stepCount === 'number' && stepCount > 0) {
+            addStepsDirect(stepCount, sourceLabel || 'Salud nativa');
+          }
+        }
+      };
+
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        while (target && target !== document) {
+          var action = target.getAttribute('data-action');
+          if (action) {
+            var id = target.getAttribute('data-id');
+
+            if (action === 'close-modal') {
+              if (e.target && e.target.id === 'modal') closeModal();
+              return;
+            }
+            if (action === 'close-modal-btn') {
+              closeModal();
+              return;
+            }
+            if (action === 'go-tab' && id) {
+              state.activeTab = id;
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'open-world') {
+              if (getActiveRoute()) {
+                state.activeTab = 'mundo';
+                saveState();
+                render();
+              } else {
+                state.activeTab = 'explorar';
+                saveState();
+                render();
+              }
+              return;
+            }
+            if (action === 'close-world') {
+              state.activeTab = 'viaje';
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'cycle-world-climate') {
+              var currentTime = getTimeOfDayInfo();
+              state.simTimeOverride = currentTime.isNight ? 'day' : 'deepnight';
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'world-add-km' && id) {
+              var dKmWorld = Number(id);
+              addDistance(dKmWorld);
+              triggerToast('+' + dKmWorld + ' km avanzados en tu expedición');
+              return;
+            }
+            if (action === 'confirm-abandon-route') {
+              var activeR = getActiveRoute();
+              if (!activeR) return;
+              var curProg = state.routesProgress[activeR.id] || { km: 0 };
+              showModal([
+                '<div class="pill" style="background:rgba(239,68,68,0.16); color:#fca5a5;">⚠️ Abandonar aventura</div>',
+                '<h3 style="margin:10px 0 8px 0;">¿Estás seguro?</h3>',
+                '<p class="muted" style="margin:0 0 18px 0;">Perderás el progreso acumulado de esta ruta (<strong>', curProg.km, ' km</strong>) y volverás a 0.0 km para desbloquear las demás expediciones.</p>',
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">',
+                  '<button class="btn btn-secondary" data-action="close-modal-btn">Cancelar</button>',
+                  '<button class="btn btn-danger" data-action="execute-abandon-route">Sí, abandonar ruta</button>',
+                '</div>'
+              ].join(''));
+              return;
+            }
+            if (action === 'execute-abandon-route') {
+              var oldRoute = getActiveRoute();
+              if (oldRoute) {
+                state.routesProgress[oldRoute.id] = { km: 0, started: false };
+              }
+              state.activeRouteId = null;
+              state.activeTab = 'viaje';
+              closeModal();
+              saveState();
+              triggerToast('Aventura abandonada. Todas las rutas están desbloqueadas en Explorar.');
+              return;
+            }
+            if (action === 'continue-route' && id) {
+              if (state.activeRouteId === id) {
+                state.activeTab = 'mundo';
+                saveState();
+                render();
+              }
+              return;
+            }
+            if (action === 'confirm-switch-route' && id) {
+              var targetR = getRouteById(id);
+              var currentR = getActiveRoute();
+              if (!targetR) return;
+              if (!currentR) {
+                state.activeRouteId = id;
+                if (!state.routesProgress[id]) state.routesProgress[id] = { km: 0, started: true };
+                state.routesProgress[id].started = true;
+                state.activeTab = 'mundo';
+                saveState();
+                render();
+                return;
+              }
+              var activeProg = state.routesProgress[currentR.id] || { km: 0 };
+              showModal([
+                '<div class="pill" style="background:rgba(234, 88, 12, 0.18); color:#fdba74; border-color:rgba(234, 88, 12, 0.4);">⚠️ Aventura en curso</div>',
+                '<h3 style="margin:10px 0 8px 0;">¿Abandonar ruta actual?</h3>',
+                '<p class="muted" style="margin:0 0 18px 0;">Ya estás en medio de una aventura (<strong>', esc(currentR.shortName), ' - ', activeProg.km, ' km</strong>). ¿Quieres abandonarla para empezar \'<strong>', esc(targetR.shortName), '</strong>\'? Perderás el progreso actual de la ruta.</p>',
+                '<div style="display:grid; grid-template-columns:1fr 1.35fr; gap:10px;">',
+                  '<button class="btn btn-secondary" data-action="close-modal-btn">Cancelar</button>',
+                  '<button class="btn btn-abandon-start" data-action="execute-switch-route" data-id="', esc(targetR.id), '">Abandonar y empezar</button>',
+                '</div>'
+              ].join(''));
+              return;
+            }
+            if (action === 'execute-switch-route' && id) {
+              var prevR = getActiveRoute();
+              var nextR = getRouteById(id);
+              if (prevR) {
+                state.routesProgress[prevR.id] = { km: 0, started: false };
+              }
+              if (nextR) {
+                state.activeRouteId = nextR.id;
+                state.routesProgress[nextR.id] = { km: 0, started: true };
+                state.activeTab = 'mundo';
+                closeModal();
+                saveState();
+                triggerToast('Expedición iniciada: ' + nextR.shortName);
+              }
+              return;
+            }
+            if (action === 'start-route' && id) {
+              if (state.activeRouteId && state.activeRouteId !== id) {
+                var lockR = getActiveRoute();
+                triggerToast('Ya tienes una aventura en curso (' + (lockR ? lockR.shortName : '') + '). Termínala o abandónala para empezar una nueva.');
+                return;
+              }
+              state.activeRouteId = id;
+              state.routesProgress[id] = { km: 0, started: true };
+              state.activeTab = 'mundo';
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'motivate-peer' && id) {
+              var peerName = target.getAttribute('data-name') || 'tu compañero';
+              state.motivatedPeers[id] = true;
+              state.xp += 5;
+              saveState();
+              triggerToast('⚡ Pulso de ánimo enviado a ' + peerName + ' (+5 XP)');
+              return;
+            }
+            if (action === 'filter-routes' && id) {
+              state.exploreFilter = id;
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'route-story' && id) {
+              var found = getRouteById(id) || ROUTES[0];
+              showModal([
+                '<div class="pill">', esc(found.badgeLabel), ' • ', found.totalKm, ' km</div>',
+                '<h3 style="margin:10px 0 6px 0;">', esc(found.title), '</h3>',
+                '<p class="muted" style="margin:0 0 16px 0;">', esc(found.summary), '</p>',
+                '<button class="btn btn-primary btn-full" data-action="close-modal-btn">Cerrar</button>'
+              ].join(''));
+              return;
+            }
+            if (action === 'checkpoint-info') {
+              var r = getActiveRoute() || ROUTES[0];
+              var cp = r.checkpoints[Number(id)] || r.checkpoints[0];
+              showModal([
+                '<div class="pill">Hito • Km ', cp.km, '</div>',
+                '<h3 style="margin:10px 0 6px 0;">', esc(cp.name), '</h3>',
+                '<p class="muted" style="margin:0 0 16px 0;">', esc(cp.story), '</p>',
+                '<button class="btn btn-primary btn-full" data-action="close-modal-btn">Seguir caminando</button>'
+              ].join(''));
+              return;
+            }
+            if (action === 'connect-health') {
+              if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nomadaHealthKit) {
+                window.webkit.messageHandlers.nomadaHealthKit.postMessage({ action: 'requestAuthorization', type: 'HKQuantityTypeIdentifierStepCount' });
+              } else if (window.AndroidHealthConnect && typeof window.AndroidHealthConnect.requestPermissions === 'function') {
+                window.AndroidHealthConnect.requestPermissions();
+              }
+              state.healthConnected = true;
+              state.healthSourceLabel = 'Apple Health / Google Health Connect';
+              addStepsDirect(850, state.healthSourceLabel);
+              return;
+            }
+            if (action === 'sync-health-now') {
+              if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nomadaHealthKit) {
+                window.webkit.messageHandlers.nomadaHealthKit.postMessage({ action: 'readTodaySteps' });
+              } else if (window.AndroidHealthConnect && typeof window.AndroidHealthConnect.readTodaySteps === 'function') {
+                window.AndroidHealthConnect.readTodaySteps();
+              }
+              addStepsDirect(850, state.healthSourceLabel || 'Apple Health / Google Health Connect');
+              return;
+            }
+            if (action === 'manage-permissions') {
+              showModal([
+                '<div class="pill">Permisos de Salud</div>',
+                '<h3 style="margin:10px 0 6px 0;">Gestión en iOS y Android</h3>',
+                '<p class="muted" style="margin:0 0 10px 0;"><strong>iOS (Apple HealthKit):</strong> Ajustes &gt; Salud &gt; Acceso a datos y dispositivos &gt; Nómada (HKQuantityTypeIdentifierStepCount).</p>',
+                '<p class="muted" style="margin:0 0 16px 0;"><strong>Android (Google Health Connect):</strong> Health Connect &gt; Permisos de aplicaciones &gt; Nómada (READ_STEPS).</p>',
+                '<button class="btn btn-primary btn-full" data-action="close-modal-btn">Entendido</button>'
+              ].join(''));
+              return;
+            }
+            if (action === 'disconnect-health') {
+              state.healthConnected = false;
+              state.healthSourceLabel = 'Sin vincular';
+              saveState();
+              triggerToast('Sensores de salud desconectados');
+              return;
+            }
+            if (action === 'manual-steps' && id) {
+              addStepsDirect(Number(id), 'Registro manual');
+              return;
+            }
+            if (action === 'manual-steps-custom') {
+              var sInp = document.getElementById('manual-steps-input');
+              var sVal = sInp && sInp.value ? Number(sInp.value) : 0;
+              if (sVal > 0) {
+                addStepsDirect(sVal, 'Registro manual');
+              } else {
+                triggerToast('Ingresa una cantidad válida de pasos');
+              }
+              return;
+            }
+            if (action === 'toggle-gps') {
+              state.gpsEnabled = !state.gpsEnabled;
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'toggle-parchment') {
+              state.parchmentMode = !state.parchmentMode;
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'logout-reset') {
+              state = cloneObj(DEFAULT_STATE);
+              saveState();
+              render();
+              triggerToast('Estado inicial restaurado');
+              return;
+            }
+            if (action === 'dev-tap') {
+              state.devTapCount += 1;
+              if (state.devTapCount >= 5) {
+                state.devUnlocked = true;
+                triggerToast('🛠️ Menú de desarrollador desbloqueado');
+              }
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'dev-add-km') {
+              if (!getActiveRoute()) {
+                state.activeRouteId = 'got';
+              }
+              var addVal = Number(id);
+              addDistance(addVal);
+              triggerToast('+' + addVal + ' km sumados a tu ruta');
+              return;
+            }
+            if (action === 'dev-set-km') {
+              if (!getActiveRoute()) {
+                state.activeRouteId = 'got';
+              }
+              setRouteKmDirect(Number(id));
+              state.activeTab = 'mundo';
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'dev-route' && id) {
+              state.activeRouteId = id;
+              if (!state.routesProgress[id]) {
+                state.routesProgress[id] = { km: 0, started: true };
+              }
+              saveState();
+              render();
+              return;
+            }
+            if (action === 'dev-time') {
+              state.simTimeOverride = id || 'auto';
+              saveState();
+              render();
+              return;
+            }
+          }
+          target = target.parentNode;
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.getAttribute('data-action') === 'stride-range') {
+          state.strideCm = Number(e.target.value) || 76;
+          saveState();
+          render();
+        }
+      });
+
+      window.onerror = function (msg) {
+        var el = document.getElementById('app');
+        if (el && !el.innerHTML) {
+          el.innerHTML = '<div style="padding:24px; color:#fca5a5;">Error de carga: ' + esc(msg) + '</div>';
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', render);
+      } else {
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
