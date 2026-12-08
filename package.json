@@ -1,0 +1,13 @@
+{
+  "name": "nomada-app",
+  "version": "1.0.0",
+  "description": "Nomada rutas virtuales de pasos con Capacitor",
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
