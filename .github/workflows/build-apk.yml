@@ -16,7 +16,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Configurar Java 21
         uses: actions/setup-java@v4
@@ -24,9 +24,13 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Instalar Capacitor y generar carpeta android
+      - name: Preparar carpeta www, Capacitor y proyecto Android
+        env:
+          CI: 'true'
         run: |
-          npm install
+          mkdir -p www
+          cp index.html www/index.html
+          npm install --no-audit --no-fund
           if [ ! -d "android" ]; then
             npx cap add android
           fi
